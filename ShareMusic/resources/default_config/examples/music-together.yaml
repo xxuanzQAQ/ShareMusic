@@ -1,0 +1,112 @@
+default_api:
+  netease: together-netease
+  qq: together-qq
+  kugou: together-kugou
+  kugou_concept: together-kugou-concept
+  bilibili: together-bilibili
+
+apis:
+  netease:
+    - id: together-netease
+      name: music-together（自建）
+      request: &togetherRequest
+        method: GET
+      response: &togetherResponse
+        fields:
+          id: sourceId
+          source: source
+          urlId: urlId
+          lyricId: lyricId
+          title: title
+          artist: { path: artist, join: "/" }
+          album: album
+          lyrics: [lyric, yrc, wordLyric]
+          duration: { path: duration, unit: s }
+          cover:
+            path: cover
+            baseUrl: http://127.0.0.1:3001
+      search:
+        request:
+          url: http://127.0.0.1:3001/api/music/search
+          query:
+            source: netease
+            keyword: "${keyword}"
+            limit: 10
+            page: 1
+        response:
+          path: tracks
+      select: &togetherSelect
+        request:
+          url: http://127.0.0.1:3001/api/music/url
+          query:
+            source: "${song.source}"
+            urlId: "${song.urlId}"
+            bitrate: 128
+        response:
+          fields:
+            url:
+              path: url
+              baseUrl: http://127.0.0.1:3001
+      lyrics: &togetherLyrics
+        request:
+          url: http://127.0.0.1:3001/api/music/lyric
+          query:
+            source: "${song.source}"
+            lyricId: "${song.lyricId}"
+        response:
+          format: json
+          success: false
+          path: "$"
+          fields:
+            lyrics: [lyric, yrc, wordLyric]
+
+  qq:
+    - id: together-qq
+      name: music-together（自建）
+      request: *togetherRequest
+      response: *togetherResponse
+      select: *togetherSelect
+      lyrics: *togetherLyrics
+      search:
+        request:
+          url: http://127.0.0.1:3001/api/music/search
+          query: { source: tencent, keyword: "${keyword}", limit: 10, page: 1 }
+        response: { path: tracks }
+
+  kugou:
+    - id: together-kugou
+      name: music-together（自建）
+      request: *togetherRequest
+      response: *togetherResponse
+      select: *togetherSelect
+      lyrics: *togetherLyrics
+      search:
+        request:
+          url: http://127.0.0.1:3001/api/music/search
+          query: { source: kugou, keyword: "${keyword}", limit: 10, page: 1 }
+        response: { path: tracks }
+
+  kugou_concept:
+    - id: together-kugou-concept
+      name: music-together（自建）
+      request: *togetherRequest
+      response: *togetherResponse
+      select: *togetherSelect
+      lyrics: *togetherLyrics
+      search:
+        request:
+          url: http://127.0.0.1:3001/api/music/search
+          query: { source: kugou_concept, keyword: "${keyword}", limit: 10, page: 1 }
+        response: { path: tracks }
+
+  bilibili:
+    - id: together-bilibili
+      name: music-together（自建）
+      request: *togetherRequest
+      response: *togetherResponse
+      select: *togetherSelect
+      search:
+        request:
+          url: http://127.0.0.1:3001/api/music/search
+          query: { source: bilibili, keyword: "${keyword}", limit: 10, page: 1 }
+        response: { path: tracks }

@@ -1,0 +1,19 @@
+{
+  "include": [
+    "ShareMusic"
+  ],
+  "exclude": [
+    "**/__pycache__",
+    "ShareMusic/resources"
+  ],
+  "extraPaths": [
+    "../../../",
+    "../../../gsuid_core"
+  ],
+  "pythonVersion": "3.11",
+  "typeCheckingMode": "basic",
+  "reportMissingTypeStubs": false,
+  "reportMissingModuleSource": false,
+  "venvPath": "../../..",
+  "venv": ".venv"
+}

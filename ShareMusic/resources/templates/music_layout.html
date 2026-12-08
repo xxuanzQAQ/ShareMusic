@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block css %}
+<link rel="stylesheet" href="{{ pluResPath }}music/index.css">
+{% block pageCss %}{% endblock %}
+{% if catalogStyle %}
+<link rel="stylesheet" href="{{ pluResPath }}music/catalog.css">
+{% if theme.catalog %}
+<style>
+.container {
+  --catalog-title: {{ theme.catalog.title }};
+  --catalog-detail: {{ theme.catalog.detail }};
+  --catalog-text: {{ theme.catalog.text }};
+  --catalog-header: {{ theme.catalog.header }};
+  --catalog-tab: {{ theme.catalog.tab }};
+  --catalog-card: {{ theme.catalog.card }};
+}
+</style>
+{% endif %}
+{% endif %}
+{% endblock %}
+
+{% block main %}
+<div class="container theme-{{ theme.tone or 'light' }} card-theme-{{ 'light' if theme.cardText == '#000000' else 'dark' }} {{ pageClass or '' }}" id="container" style="{{ containerStyle }}">
+  <div class="contain">
+    <header class="head_box">
+      <div class="music_title_box">
+        <div class="heading-copy">
+          <h1 class="id_text">{{ pageTitle or '音乐' }}</h1>
+          <p class="day_text">{{ subtitle or '' }}</p>
+        </div>
+        <img class="music_logo {{ logoClass }}" src="{{ pluResPath }}{{ headerIcon }}" alt="" width="68" height="68">
+      </div>
+    </header>
+    {% block content %}{% endblock %}
+    {% block footer %}
+    <footer class="music-footer">
+      <div class="footer-brand">
+        <img src="{{ pluResPath }}common/plugin.svg" alt="" width="42" height="42">
+        <div><span class="footer-label">MUSIC PLUGIN</span><div class="footer-name">{{ branding.plugin }} <span class="footer-version">v{{ branding.version }}</span></div></div>
+      </div>
+      <div class="footer-host">
+        {% if branding.isYunzai %}<img class="host-icon" src="{{ pluResPath }}common/yunzai.png" alt="" width="42" height="42">{% endif %}
+        <div><span class="footer-label">POWERED BY</span><div class="footer-name">{{ branding.host }} <span class="footer-version">v{{ branding.hostVersion }}</span></div></div>
+      </div>
+    </footer>
+    {% endblock %}
+  </div>
+</div>
+{% endblock %}

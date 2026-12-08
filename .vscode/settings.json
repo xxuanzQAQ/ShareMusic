@@ -1,0 +1,10 @@
+{
+  "python.analysis.extraPaths": ["../../../", "../../../gsuid_core"],
+  "python.analysis.typeCheckingMode": "basic",
+  "editor.formatOnSave": true,
+  "[python]": {
+    "editor.defaultFormatter": "charliermarsh.ruff"
+  },
+  "ruff.importStrategy": "fromEnvironment",
+  "python.defaultInterpreterPath": "../../../.venv/bin/python"
+}

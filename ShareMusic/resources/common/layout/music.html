@@ -1,0 +1,50 @@
+{{extend defaultLayout}}
+
+{{block 'css'}}
+<link rel="stylesheet" href="{{pluResPath}}music/index.css">
+{{block 'pageCss'}}{{/block}}
+{{if catalogStyle}}
+<link rel="stylesheet" href="{{pluResPath}}music/catalog.css">
+{{if theme.catalog}}
+<style>
+.container {
+  --catalog-title: {{theme.catalog.title}};
+  --catalog-detail: {{theme.catalog.detail}};
+  --catalog-text: {{theme.catalog.text}};
+  --catalog-header: {{theme.catalog.header}};
+  --catalog-tab: {{theme.catalog.tab}};
+  --catalog-card: {{theme.catalog.card}};
+}
+</style>
+{{/if}}
+{{/if}}
+{{/block}}
+
+{{block 'main'}}
+<div class="container theme-{{theme.tone || 'light'}} card-theme-{{theme.cardText === '#000000' ? 'light' : 'dark'}} {{pageClass || ''}}" id="container" style="--page-bg: {{theme.background}}; --page-secondary: {{theme.backgroundSecondary || theme.backgroundEnd}}; --page-end: {{theme.backgroundEnd}}; --page-bridge: {{theme.backgroundBridge ? ('url("' + theme.backgroundBridge + '")') : ('linear-gradient(180deg, ' + (theme.bridge || theme.background) + ', transparent)')}}; --page-flow: {{theme.backgroundFlow ? ('url("' + theme.backgroundFlow + '")') : 'none'}}; --background-image: {{backgroundImage ? ('url("' + backgroundImage + '")') : (backgroundFile ? ('url("' + pluResPath + 'music/bg/' + backgroundFile + '")') : 'none')}}; --surface: {{theme.surface}}; --accent: {{theme.accent}}; --detail-ink: {{theme.detail || '#e1dab5'}}; --text-ink: {{theme.text || '#f6f5f0'}}; --muted: {{theme.muted}}; --footer-ink: {{theme.footerText || theme.text || '#f6f5f0'}}; --tab-text-ink: {{theme.tabText || '#18232c'}}; --tab-title-ink: {{theme.tabAccent || '#18232c'}}; --tab-detail-ink: {{theme.tabDetail || '#26323b'}}; --accent-outline: {{theme.accentOutline || '#000000'}}; --detail-outline: {{theme.detailOutline || '#000000'}}; --card-opacity: {{theme.cardOpacity || 0.24}}; --card-text-ink: {{theme.cardText || '#f6f5f0'}}; --card-title-ink: {{theme.cardAccent || '#f6f5f0'}}; --card-artist-ink: {{theme.cardDetail || '#f6f5f0'}}; --card-title-outline: {{theme.cardAccentOutline || '#000000'}}; --card-artist-outline: {{theme.cardDetailOutline || '#000000'}}; --card-state-ok: {{theme.cardStateOk || '#c4f5dc'}}; --card-state-warning: {{theme.cardStateWarning || '#f2d292'}}; --card-state-error: {{theme.cardStateError || '#ffb4ac'}}; --state-ok: {{theme.stateOk || '#c4f5dc'}}; --state-warning: {{theme.stateWarning || '#f2d292'}}; --state-error: {{theme.stateError || '#ffb4ac'}}">
+  <div class="contain">
+    <header class="head_box">
+      <div class="music_title_box">
+        <div class="heading-copy">
+          <h1 class="id_text">{{pageTitle || '音乐'}}</h1>
+          <p class="day_text">{{subtitle || ''}}</p>
+        </div>
+        <img class="music_logo {{headerIcon && !headerIcon.endsWith('.svg') ? 'platform-app-icon' : ''}}" src="{{pluResPath}}{{headerIcon}}" alt="" width="68" height="68">
+      </div>
+    </header>
+    {{block 'content'}}{{/block}}
+    {{block 'footer'}}
+    <footer class="music-footer">
+      <div class="footer-brand">
+        <img src="{{pluResPath}}common/plugin.svg" alt="" width="42" height="42">
+        <div><span class="footer-label">MUSIC PLUGIN</span><div class="footer-name">{{branding.plugin}} <span class="footer-version">v{{branding.version}}</span></div></div>
+      </div>
+      <div class="footer-host">
+        {{if branding.isYunzai}}<img class="host-icon" src="{{pluResPath}}common/yunzai.png" alt="" width="42" height="42">{{/if}}
+        <div><span class="footer-label">POWERED BY</span><div class="footer-name">{{branding.host}} <span class="footer-version">v{{branding.hostVersion}}</span></div></div>
+      </div>
+    </footer>
+    {{/block}}
+  </div>
+</div>
+{{/block}}

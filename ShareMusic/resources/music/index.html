@@ -1,0 +1,75 @@
+{{extend musicLayout}}
+
+{{block 'content'}}
+{{if song.length}}
+<div class="search-heading">
+  <div class="search-query">
+    <svg class="search-emblem" width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/></svg>
+    <div class="search-copy"><span class="search-label">当前搜索</span><h2 class="search-term">{{searchTerm}}</h2></div>
+  </div>
+  <p class="selection-window"><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 3"/></svg><span><strong>60 秒</strong><span>内按序号选歌</span></span></p>
+</div>
+<article class="featured-song">
+  <div class="featured-art">
+    <img class="record" src="{{pluResPath}}music/1.png" alt="" width="142" height="142">
+    <div class="cover-wrap featured-cover">
+      <img class="cover-placeholder" src="{{pluResPath}}common/plugin.svg" alt="" width="40" height="40">
+      {{if pic[0]}}<img class="icon" src="{{pic[0]}}" alt="" width="120" height="120" onerror="this.remove()">{{/if}}
+    </div>
+  </div>
+  <div class="title">
+    <p class="featured-label"><span class="index" style="background-color: {{indexColors[0]}}">01</span>首条搜索结果</p>
+    <h2 class="text">{{song[0]}}</h2>
+    <p class="dec">{{zuozhe[0]}}</p>
+  </div>
+  <div class="featured-meta">
+    {{if duration[0]}}<span class="duration" aria-label="时长 {{duration[0]}}">{{duration[0]}}</span>{{/if}}
+    <span class="listen-command">#听1</span><span>发送即可播放</span>
+  </div>
+</article>
+{{if song.length > 1}}
+<section class="track-group" aria-label="更多搜索结果">
+  <h2 class="section-tab section-tone-secondary section-group-title"><span class="section-title">更多搜索结果</span><span class="section-meta">{{song.length - 1}} 首 · 按序号选歌</span></h2>
+  <div class="track-section section-frame">
+  <div class="list {{song.length > 12 ? 'list-dense' : ''}}">
+    {{each xvhao value index}}
+    {{if index > 0}}
+    <article class="item" style="--track-color: {{indexColors[index]}}">
+      <div class="track-art">
+        <img class="track-record" src="{{pluResPath}}music/1.png" alt="" width="68" height="68">
+        <div class="cover-wrap">
+          <img class="cover-placeholder" src="{{pluResPath}}common/plugin.svg" alt="" width="40" height="40">
+          {{if pic[index]}}<img class="icon" src="{{pic[index]}}" alt="" width="64" height="64" onerror="this.remove()">{{/if}}
+        </div>
+        <span class="index" style="background-color: {{indexColors[index]}}">{{value < 10 ? '0' + value : value}}</span>
+      </div>
+      <div class="title">
+        <h3 class="text">{{song[index]}}</h3>
+        <p class="dec">{{zuozhe[index]}}</p>
+      </div>
+      <div class="track-meta">
+        {{if duration[index]}}<span class="duration" aria-label="时长 {{duration[index]}}">{{duration[index]}}</span>{{/if}}
+        <span class="listen-command">#听{{value}}</span>
+      </div>
+    </article>
+    {{/if}}
+    {{/each}}
+  </div>
+  </div>
+</section>
+{{/if}}
+<aside class="tip_box" aria-label="点歌提示">
+  <div class="tip-primary">
+    <div class="tip-choice"><span class="tip-key">60 秒内选歌</span><p>发送 <strong>#听 + 序号</strong>，如 <strong>#听1</strong>。</p></div>
+    <p class="tip-range"><span>共 {{song.length}} 首</span><strong>#听1{{if song.length > 1}} — #听{{song.length}}{{/if}}</strong></p>
+  </div>
+  <div class="tip-grid">
+    <p><span>换个歌名再搜</span><strong>#点歌 晴天</strong></p>
+    <p><span>指定平台搜歌</span><strong>#点歌酷我 晴天</strong></p>
+    <p><span>更多点歌用法</span><strong>#音乐帮助</strong></p>
+  </div>
+</aside>
+{{else}}
+<div class="track-section empty-list"><h2>没有找到歌曲</h2><p>换个歌名，发送 #点歌 + 歌名。</p></div>
+{{/if}}
+{{/block}}

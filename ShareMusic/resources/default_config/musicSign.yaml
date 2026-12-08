@@ -1,0 +1,16 @@
+request:
+  url: ""
+  method: POST
+  timeout: 30000
+  headers: {}
+  json:
+    _platform: ${platform}
+    title: ${song.title}
+    singer: ${song.artist}
+    url: ${song.link}
+    audio: ${song.url}
+    image: ${song.cover}
+    prompt: ${song.prompt}
+response:
+  format: text
+  path: $

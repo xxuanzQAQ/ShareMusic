@@ -1,0 +1,4390 @@
+{
+  "meta": {
+    "node": "v23.11.1",
+    "apiFile": "config/default_config/api.yaml",
+    "aliasFile": "config/default_config/aliases.yaml",
+    "platforms": [
+      "kuwo",
+      "migu",
+      "bodian"
+    ],
+    "aliases": {
+      "kuwo": [
+        "kuwo",
+        "酷我"
+      ],
+      "migu": [
+        "migu",
+        "咪咕"
+      ],
+      "bodian": [
+        "bodian",
+        "波点"
+      ]
+    },
+    "counts": {
+      "operations": 7,
+      "builds": 11,
+      "responses": 45,
+      "paths": 15,
+      "playable": 8,
+      "templates": 22,
+      "durations": 35
+    }
+  },
+  "operations": [
+    {
+      "id": "kuwo.search",
+      "api": {
+        "id": "oiapi-kuwo",
+        "name": "即点击用",
+        "request": {
+          "url": "https://oiapi.net/api/Kuwo",
+          "method": "POST",
+          "json": {
+            "msg": "${keyword}",
+            "br": "1",
+            "page": 0,
+            "type": "",
+            "limit": 0
+          }
+        },
+        "response": {
+          "success": {
+            "path": "code",
+            "equals": 1
+          },
+          "message": "message",
+          "fields": {
+            "id": {
+              "path": [
+                "id",
+                "rid"
+              ],
+              "replace": {
+                "from": "MUSIC_",
+                "to": ""
+              }
+            },
+            "title": "song",
+            "artist": "singer",
+            "album": "album",
+            "lyrics": [
+              "lrc.lyric",
+              "lyric",
+              "lyrics",
+              "lrc"
+            ],
+            "duration": {
+              "path": "time",
+              "unit": "s"
+            },
+            "cover": "picture",
+            "url": "url",
+            "link": {
+              "path": "songurl",
+              "template": "https://kuwo.cn/play_detail/${song.id}"
+            }
+          }
+        },
+        "search": {
+          "request": {
+            "json": {
+              "n": 0
+            }
+          },
+          "response": {
+            "path": "data.items"
+          }
+        },
+        "select": {
+          "request": {
+            "json": {
+              "n": "${number}"
+            }
+          },
+          "response": {
+            "path": "data"
+          }
+        }
+      },
+      "operation": "search",
+      "result": {
+        "request": {
+          "url": "https://oiapi.net/api/Kuwo",
+          "method": "POST",
+          "json": {
+            "msg": "${keyword}",
+            "br": "1",
+            "page": 0,
+            "type": "",
+            "limit": 0,
+            "n": 0
+          }
+        },
+        "response": {
+          "success": {
+            "path": "code",
+            "equals": 1
+          },
+          "message": "message",
+          "fields": {
+            "id": {
+              "path": [
+                "id",
+                "rid"
+              ],
+              "replace": {
+                "from": "MUSIC_",
+                "to": ""
+              }
+            },
+            "title": "song",
+            "artist": "singer",
+            "album": "album",
+            "lyrics": [
+              "lrc.lyric",
+              "lyric",
+              "lyrics",
+              "lrc"
+            ],
+            "duration": {
+              "path": "time",
+              "unit": "s"
+            },
+            "cover": "picture",
+            "url": "url",
+            "link": {
+              "path": "songurl",
+              "template": "https://kuwo.cn/play_detail/${song.id}"
+            }
+          },
+          "path": "data.items"
+        }
+      }
+    },
+    {
+      "id": "kuwo.select",
+      "api": {
+        "id": "oiapi-kuwo",
+        "name": "即点击用",
+        "request": {
+          "url": "https://oiapi.net/api/Kuwo",
+          "method": "POST",
+          "json": {
+            "msg": "${keyword}",
+            "br": "1",
+            "page": 0,
+            "type": "",
+            "limit": 0
+          }
+        },
+        "response": {
+          "success": {
+            "path": "code",
+            "equals": 1
+          },
+          "message": "message",
+          "fields": {
+            "id": {
+              "path": [
+                "id",
+                "rid"
+              ],
+              "replace": {
+                "from": "MUSIC_",
+                "to": ""
+              }
+            },
+            "title": "song",
+            "artist": "singer",
+            "album": "album",
+            "lyrics": [
+              "lrc.lyric",
+              "lyric",
+              "lyrics",
+              "lrc"
+            ],
+            "duration": {
+              "path": "time",
+              "unit": "s"
+            },
+            "cover": "picture",
+            "url": "url",
+            "link": {
+              "path": "songurl",
+              "template": "https://kuwo.cn/play_detail/${song.id}"
+            }
+          }
+        },
+        "search": {
+          "request": {
+            "json": {
+              "n": 0
+            }
+          },
+          "response": {
+            "path": "data.items"
+          }
+        },
+        "select": {
+          "request": {
+            "json": {
+              "n": "${number}"
+            }
+          },
+          "response": {
+            "path": "data"
+          }
+        }
+      },
+      "operation": "select",
+      "result": {
+        "request": {
+          "url": "https://oiapi.net/api/Kuwo",
+          "method": "POST",
+          "json": {
+            "msg": "${keyword}",
+            "br": "1",
+            "page": 0,
+            "type": "",
+            "limit": 0,
+            "n": "${number}"
+          }
+        },
+        "response": {
+          "success": {
+            "path": "code",
+            "equals": 1
+          },
+          "message": "message",
+          "fields": {
+            "id": {
+              "path": [
+                "id",
+                "rid"
+              ],
+              "replace": {
+                "from": "MUSIC_",
+                "to": ""
+              }
+            },
+            "title": "song",
+            "artist": "singer",
+            "album": "album",
+            "lyrics": [
+              "lrc.lyric",
+              "lyric",
+              "lyrics",
+              "lrc"
+            ],
+            "duration": {
+              "path": "time",
+              "unit": "s"
+            },
+            "cover": "picture",
+            "url": "url",
+            "link": {
+              "path": "songurl",
+              "template": "https://kuwo.cn/play_detail/${song.id}"
+            }
+          },
+          "path": "data"
+        }
+      }
+    },
+    {
+      "id": "migu.search",
+      "api": {
+        "id": "oiapi-migu",
+        "name": "即点击用",
+        "request": {
+          "url": "https://oiapi.net/api/MiGu_Music",
+          "method": "POST",
+          "json": {
+            "msg": "${keyword}",
+            "br": "SQ",
+            "page": 1,
+            "limit": 10
+          }
+        },
+        "response": {
+          "success": {
+            "path": "code",
+            "equals": 1
+          },
+          "message": "message",
+          "fields": {
+            "id": "copyrightId",
+            "contentId": "contentId",
+            "title": "song",
+            "artist": {
+              "path": [
+                "singers",
+                "singer"
+              ],
+              "join": "/"
+            },
+            "album": [
+              "album.name",
+              "album"
+            ],
+            "lyrics": [
+              "lrc.lyric",
+              "lyric",
+              "lyrics",
+              "lrc"
+            ],
+            "lyricUrl": "lrcUrl",
+            "duration": {
+              "path": "time",
+              "unit": "s"
+            },
+            "cover": "picture",
+            "url": "url"
+          }
+        },
+        "search": {
+          "response": {
+            "path": [
+              "data.items",
+              "data"
+            ]
+          }
+        },
+        "select": {
+          "request": {
+            "json": {
+              "n": "${number}"
+            }
+          },
+          "response": {
+            "path": "data"
+          }
+        },
+        "lyrics": {
+          "request": {
+            "url": "${song.lyricUrl}",
+            "method": "GET",
+            "json": null
+          },
+          "response": {
+            "format": "text",
+            "success": false,
+            "path": "$",
+            "fields": {
+              "lyrics": "$"
+            }
+          }
+        }
+      },
+      "operation": "search",
+      "result": {
+        "request": {
+          "url": "https://oiapi.net/api/MiGu_Music",
+          "method": "POST",
+          "json": {
+            "msg": "${keyword}",
+            "br": "SQ",
+            "page": 1,
+            "limit": 10
+          }
+        },
+        "response": {
+          "success": {
+            "path": "code",
+            "equals": 1
+          },
+          "message": "message",
+          "fields": {
+            "id": "copyrightId",
+            "contentId": "contentId",
+            "title": "song",
+            "artist": {
+              "path": [
+                "singers",
+                "singer"
+              ],
+              "join": "/"
+            },
+            "album": [
+              "album.name",
+              "album"
+            ],
+            "lyrics": [
+              "lrc.lyric",
+              "lyric",
+              "lyrics",
+              "lrc"
+            ],
+            "lyricUrl": "lrcUrl",
+            "duration": {
+              "path": "time",
+              "unit": "s"
+            },
+            "cover": "picture",
+            "url": "url"
+          },
+          "path": [
+            "data.items",
+            "data"
+          ]
+        }
+      }
+    },
+    {
+      "id": "migu.select",
+      "api": {
+        "id": "oiapi-migu",
+        "name": "即点击用",
+        "request": {
+          "url": "https://oiapi.net/api/MiGu_Music",
+          "method": "POST",
+          "json": {
+            "msg": "${keyword}",
+            "br": "SQ",
+            "page": 1,
+            "limit": 10
+          }
+        },
+        "response": {
+          "success": {
+            "path": "code",
+            "equals": 1
+          },
+          "message": "message",
+          "fields": {
+            "id": "copyrightId",
+            "contentId": "contentId",
+            "title": "song",
+            "artist": {
+              "path": [
+                "singers",
+                "singer"
+              ],
+              "join": "/"
+            },
+            "album": [
+              "album.name",
+              "album"
+            ],
+            "lyrics": [
+              "lrc.lyric",
+              "lyric",
+              "lyrics",
+              "lrc"
+            ],
+            "lyricUrl": "lrcUrl",
+            "duration": {
+              "path": "time",
+              "unit": "s"
+            },
+            "cover": "picture",
+            "url": "url"
+          }
+        },
+        "search": {
+          "response": {
+            "path": [
+              "data.items",
+              "data"
+            ]
+          }
+        },
+        "select": {
+          "request": {
+            "json": {
+              "n": "${number}"
+            }
+          },
+          "response": {
+            "path": "data"
+          }
+        },
+        "lyrics": {
+          "request": {
+            "url": "${song.lyricUrl}",
+            "method": "GET",
+            "json": null
+          },
+          "response": {
+            "format": "text",
+            "success": false,
+            "path": "$",
+            "fields": {
+              "lyrics": "$"
+            }
+          }
+        }
+      },
+      "operation": "select",
+      "result": {
+        "request": {
+          "url": "https://oiapi.net/api/MiGu_Music",
+          "method": "POST",
+          "json": {
+            "msg": "${keyword}",
+            "br": "SQ",
+            "page": 1,
+            "limit": 10,
+            "n": "${number}"
+          }
+        },
+        "response": {
+          "success": {
+            "path": "code",
+            "equals": 1
+          },
+          "message": "message",
+          "fields": {
+            "id": "copyrightId",
+            "contentId": "contentId",
+            "title": "song",
+            "artist": {
+              "path": [
+                "singers",
+                "singer"
+              ],
+              "join": "/"
+            },
+            "album": [
+              "album.name",
+              "album"
+            ],
+            "lyrics": [
+              "lrc.lyric",
+              "lyric",
+              "lyrics",
+              "lrc"
+            ],
+            "lyricUrl": "lrcUrl",
+            "duration": {
+              "path": "time",
+              "unit": "s"
+            },
+            "cover": "picture",
+            "url": "url"
+          },
+          "path": "data"
+        }
+      }
+    },
+    {
+      "id": "migu.lyrics",
+      "api": {
+        "id": "oiapi-migu",
+        "name": "即点击用",
+        "request": {
+          "url": "https://oiapi.net/api/MiGu_Music",
+          "method": "POST",
+          "json": {
+            "msg": "${keyword}",
+            "br": "SQ",
+            "page": 1,
+            "limit": 10
+          }
+        },
+        "response": {
+          "success": {
+            "path": "code",
+            "equals": 1
+          },
+          "message": "message",
+          "fields": {
+            "id": "copyrightId",
+            "contentId": "contentId",
+            "title": "song",
+            "artist": {
+              "path": [
+                "singers",
+                "singer"
+              ],
+              "join": "/"
+            },
+            "album": [
+              "album.name",
+              "album"
+            ],
+            "lyrics": [
+              "lrc.lyric",
+              "lyric",
+              "lyrics",
+              "lrc"
+            ],
+            "lyricUrl": "lrcUrl",
+            "duration": {
+              "path": "time",
+              "unit": "s"
+            },
+            "cover": "picture",
+            "url": "url"
+          }
+        },
+        "search": {
+          "response": {
+            "path": [
+              "data.items",
+              "data"
+            ]
+          }
+        },
+        "select": {
+          "request": {
+            "json": {
+              "n": "${number}"
+            }
+          },
+          "response": {
+            "path": "data"
+          }
+        },
+        "lyrics": {
+          "request": {
+            "url": "${song.lyricUrl}",
+            "method": "GET",
+            "json": null
+          },
+          "response": {
+            "format": "text",
+            "success": false,
+            "path": "$",
+            "fields": {
+              "lyrics": "$"
+            }
+          }
+        }
+      },
+      "operation": "lyrics",
+      "result": {
+        "request": {
+          "url": "${song.lyricUrl}",
+          "method": "GET"
+        },
+        "response": {
+          "success": false,
+          "message": "message",
+          "fields": {
+            "id": "copyrightId",
+            "contentId": "contentId",
+            "title": "song",
+            "artist": {
+              "path": [
+                "singers",
+                "singer"
+              ],
+              "join": "/"
+            },
+            "album": [
+              "album.name",
+              "album"
+            ],
+            "lyrics": "$",
+            "lyricUrl": "lrcUrl",
+            "duration": {
+              "path": "time",
+              "unit": "s"
+            },
+            "cover": "picture",
+            "url": "url"
+          },
+          "format": "text",
+          "path": "$"
+        }
+      }
+    },
+    {
+      "id": "bodian.search",
+      "api": {
+        "id": "xingzhige-bodian",
+        "name": "星之阁",
+        "request": {
+          "url": "https://api.xingzhige.com/API/Kuwo_BD_new/",
+          "query": {
+            "name": "${keyword}"
+          }
+        },
+        "response": {
+          "path": "data",
+          "success": {
+            "path": "code",
+            "equals": 0
+          },
+          "message": "msg",
+          "fields": {
+            "id": {
+              "path": "id",
+              "replace": {
+                "from": "MUSIC_",
+                "to": ""
+              }
+            },
+            "title": "songname",
+            "artist": "name",
+            "album": "album",
+            "lyrics": [
+              "lrc.lyric",
+              "lyric",
+              "lyrics",
+              "lrc"
+            ],
+            "duration": {
+              "path": [
+                "raw.duration",
+                "interval"
+              ],
+              "unit": "s"
+            },
+            "cover": "cover",
+            "url": "src",
+            "link": {
+              "path": "songurl",
+              "template": "https://kuwo.cn/play_detail/${song.id}"
+            }
+          }
+        },
+        "search": {
+          "request": {
+            "query": {
+              "pagesize": 10
+            }
+          }
+        },
+        "select": {
+          "request": {
+            "query": {
+              "n": "${number}"
+            }
+          }
+        }
+      },
+      "operation": "search",
+      "result": {
+        "request": {
+          "url": "https://api.xingzhige.com/API/Kuwo_BD_new/",
+          "query": {
+            "name": "${keyword}",
+            "pagesize": 10
+          }
+        },
+        "response": {
+          "path": "data",
+          "success": {
+            "path": "code",
+            "equals": 0
+          },
+          "message": "msg",
+          "fields": {
+            "id": {
+              "path": "id",
+              "replace": {
+                "from": "MUSIC_",
+                "to": ""
+              }
+            },
+            "title": "songname",
+            "artist": "name",
+            "album": "album",
+            "lyrics": [
+              "lrc.lyric",
+              "lyric",
+              "lyrics",
+              "lrc"
+            ],
+            "duration": {
+              "path": [
+                "raw.duration",
+                "interval"
+              ],
+              "unit": "s"
+            },
+            "cover": "cover",
+            "url": "src",
+            "link": {
+              "path": "songurl",
+              "template": "https://kuwo.cn/play_detail/${song.id}"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "bodian.select",
+      "api": {
+        "id": "xingzhige-bodian",
+        "name": "星之阁",
+        "request": {
+          "url": "https://api.xingzhige.com/API/Kuwo_BD_new/",
+          "query": {
+            "name": "${keyword}"
+          }
+        },
+        "response": {
+          "path": "data",
+          "success": {
+            "path": "code",
+            "equals": 0
+          },
+          "message": "msg",
+          "fields": {
+            "id": {
+              "path": "id",
+              "replace": {
+                "from": "MUSIC_",
+                "to": ""
+              }
+            },
+            "title": "songname",
+            "artist": "name",
+            "album": "album",
+            "lyrics": [
+              "lrc.lyric",
+              "lyric",
+              "lyrics",
+              "lrc"
+            ],
+            "duration": {
+              "path": [
+                "raw.duration",
+                "interval"
+              ],
+              "unit": "s"
+            },
+            "cover": "cover",
+            "url": "src",
+            "link": {
+              "path": "songurl",
+              "template": "https://kuwo.cn/play_detail/${song.id}"
+            }
+          }
+        },
+        "search": {
+          "request": {
+            "query": {
+              "pagesize": 10
+            }
+          }
+        },
+        "select": {
+          "request": {
+            "query": {
+              "n": "${number}"
+            }
+          }
+        }
+      },
+      "operation": "select",
+      "result": {
+        "request": {
+          "url": "https://api.xingzhige.com/API/Kuwo_BD_new/",
+          "query": {
+            "name": "${keyword}",
+            "n": "${number}"
+          }
+        },
+        "response": {
+          "path": "data",
+          "success": {
+            "path": "code",
+            "equals": 0
+          },
+          "message": "msg",
+          "fields": {
+            "id": {
+              "path": "id",
+              "replace": {
+                "from": "MUSIC_",
+                "to": ""
+              }
+            },
+            "title": "songname",
+            "artist": "name",
+            "album": "album",
+            "lyrics": [
+              "lrc.lyric",
+              "lyric",
+              "lyrics",
+              "lrc"
+            ],
+            "duration": {
+              "path": [
+                "raw.duration",
+                "interval"
+              ],
+              "unit": "s"
+            },
+            "cover": "cover",
+            "url": "src",
+            "link": {
+              "path": "songurl",
+              "template": "https://kuwo.cn/play_detail/${song.id}"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "builds": [
+    {
+      "id": "kuwo.search",
+      "request": {
+        "url": "https://oiapi.net/api/Kuwo",
+        "method": "POST",
+        "json": {
+          "msg": "${keyword}",
+          "br": "1",
+          "page": 0,
+          "type": "",
+          "limit": 0,
+          "n": 0
+        }
+      },
+      "context": {
+        "keyword": "周杰伦 live&more",
+        "number": 2,
+        "index": 1,
+        "song": {
+          "id": "MUSIC_123",
+          "lyricUrl": "https://api.example.com/lrc/1"
+        }
+      },
+      "result": {
+        "url": "https://oiapi.net/api/Kuwo",
+        "method": "POST",
+        "json": {
+          "msg": "周杰伦 live&more",
+          "br": "1",
+          "page": 0,
+          "type": "",
+          "limit": 0,
+          "n": 0
+        }
+      }
+    },
+    {
+      "id": "kuwo.select",
+      "request": {
+        "url": "https://oiapi.net/api/Kuwo",
+        "method": "POST",
+        "json": {
+          "msg": "${keyword}",
+          "br": "1",
+          "page": 0,
+          "type": "",
+          "limit": 0,
+          "n": "${number}"
+        }
+      },
+      "context": {
+        "keyword": "周杰伦 live&more",
+        "number": 2,
+        "index": 1,
+        "song": {
+          "id": "MUSIC_123",
+          "lyricUrl": "https://api.example.com/lrc/1"
+        }
+      },
+      "result": {
+        "url": "https://oiapi.net/api/Kuwo",
+        "method": "POST",
+        "json": {
+          "msg": "周杰伦 live&more",
+          "br": "1",
+          "page": 0,
+          "type": "",
+          "limit": 0,
+          "n": 2
+        }
+      }
+    },
+    {
+      "id": "migu.search",
+      "request": {
+        "url": "https://oiapi.net/api/MiGu_Music",
+        "method": "POST",
+        "json": {
+          "msg": "${keyword}",
+          "br": "SQ",
+          "page": 1,
+          "limit": 10
+        }
+      },
+      "context": {
+        "keyword": "周杰伦 live&more",
+        "number": 2,
+        "index": 1,
+        "song": {
+          "id": "MUSIC_123",
+          "lyricUrl": "https://api.example.com/lrc/1"
+        }
+      },
+      "result": {
+        "url": "https://oiapi.net/api/MiGu_Music",
+        "method": "POST",
+        "json": {
+          "msg": "周杰伦 live&more",
+          "br": "SQ",
+          "page": 1,
+          "limit": 10
+        }
+      }
+    },
+    {
+      "id": "migu.select",
+      "request": {
+        "url": "https://oiapi.net/api/MiGu_Music",
+        "method": "POST",
+        "json": {
+          "msg": "${keyword}",
+          "br": "SQ",
+          "page": 1,
+          "limit": 10,
+          "n": "${number}"
+        }
+      },
+      "context": {
+        "keyword": "周杰伦 live&more",
+        "number": 2,
+        "index": 1,
+        "song": {
+          "id": "MUSIC_123",
+          "lyricUrl": "https://api.example.com/lrc/1"
+        }
+      },
+      "result": {
+        "url": "https://oiapi.net/api/MiGu_Music",
+        "method": "POST",
+        "json": {
+          "msg": "周杰伦 live&more",
+          "br": "SQ",
+          "page": 1,
+          "limit": 10,
+          "n": 2
+        }
+      }
+    },
+    {
+      "id": "migu.lyrics",
+      "request": {
+        "url": "${song.lyricUrl}",
+        "method": "GET"
+      },
+      "context": {
+        "keyword": "周杰伦 live&more",
+        "number": 2,
+        "index": 1,
+        "song": {
+          "id": "MUSIC_123",
+          "lyricUrl": "https://api.example.com/lrc/1"
+        }
+      },
+      "result": {
+        "url": "https://api.example.com/lrc/1",
+        "method": "GET"
+      }
+    },
+    {
+      "id": "bodian.search",
+      "request": {
+        "url": "https://api.xingzhige.com/API/Kuwo_BD_new/",
+        "query": {
+          "name": "${keyword}",
+          "pagesize": 10
+        }
+      },
+      "context": {
+        "keyword": "周杰伦 live&more",
+        "number": 2,
+        "index": 1,
+        "song": {
+          "id": "MUSIC_123",
+          "lyricUrl": "https://api.example.com/lrc/1"
+        }
+      },
+      "result": {
+        "url": "https://api.xingzhige.com/API/Kuwo_BD_new/",
+        "query": {
+          "name": "周杰伦 live&more",
+          "pagesize": 10
+        }
+      }
+    },
+    {
+      "id": "bodian.select",
+      "request": {
+        "url": "https://api.xingzhige.com/API/Kuwo_BD_new/",
+        "query": {
+          "name": "${keyword}",
+          "n": "${number}"
+        }
+      },
+      "context": {
+        "keyword": "周杰伦 live&more",
+        "number": 2,
+        "index": 1,
+        "song": {
+          "id": "MUSIC_123",
+          "lyricUrl": "https://api.example.com/lrc/1"
+        }
+      },
+      "result": {
+        "url": "https://api.xingzhige.com/API/Kuwo_BD_new/",
+        "query": {
+          "name": "周杰伦 live&more",
+          "n": 2
+        }
+      }
+    },
+    {
+      "id": "custom.urlTemplate",
+      "request": {
+        "url": "https://api.example.com/s?q=${keyword}&page=${number|number}",
+        "method": "GET",
+        "headers": {
+          "X-Token": "${song.id}",
+          "X-Tag": "tag-${number}-${song.id}"
+        }
+      },
+      "context": {
+        "keyword": "周杰伦 live&more",
+        "number": 2,
+        "index": 1,
+        "song": {
+          "id": "MUSIC_123",
+          "lyricUrl": "https://api.example.com/lrc/1"
+        }
+      },
+      "result": {
+        "url": "https://api.example.com/s?q=%E5%91%A8%E6%9D%B0%E4%BC%A6%20live%26more&page=2",
+        "method": "GET",
+        "headers": {
+          "X-Token": "MUSIC_123",
+          "X-Tag": "tag-2-MUSIC_123"
+        }
+      }
+    },
+    {
+      "id": "custom.missingKeyword",
+      "request": {
+        "url": "https://api.example.com/s",
+        "method": "GET",
+        "query": {
+          "name": "${keyword}"
+        }
+      },
+      "context": {},
+      "error": "缺少模板变量：keyword"
+    },
+    {
+      "id": "custom.noUrl",
+      "request": {
+        "method": "GET"
+      },
+      "context": {},
+      "error": "请配置 request.url"
+    },
+    {
+      "id": "custom.emptyUrl",
+      "request": {
+        "url": ""
+      },
+      "context": {},
+      "error": "请配置 request.url"
+    }
+  ],
+  "responses": [
+    {
+      "id": "kuwo.search.multi",
+      "operation": "search",
+      "response": {
+        "success": {
+          "path": "code",
+          "equals": 1
+        },
+        "message": "message",
+        "fields": {
+          "id": {
+            "path": [
+              "id",
+              "rid"
+            ],
+            "replace": {
+              "from": "MUSIC_",
+              "to": ""
+            }
+          },
+          "title": "song",
+          "artist": "singer",
+          "album": "album",
+          "lyrics": [
+            "lrc.lyric",
+            "lyric",
+            "lyrics",
+            "lrc"
+          ],
+          "duration": {
+            "path": "time",
+            "unit": "s"
+          },
+          "cover": "picture",
+          "url": "url",
+          "link": {
+            "path": "songurl",
+            "template": "https://kuwo.cn/play_detail/${song.id}"
+          }
+        },
+        "path": "data.items"
+      },
+      "data": {
+        "code": 1,
+        "message": "ok",
+        "data": {
+          "items": [
+            {
+              "rid": "MUSIC_12345",
+              "id": "",
+              "song": "夜曲",
+              "singer": "周杰伦",
+              "album": "十一月的萧邦",
+              "time": 226,
+              "picture": "https://img.example.com/a.jpg",
+              "url": "https://cdn.example.com/1.mp3",
+              "songurl": "https://kuwo.cn/song/12345",
+              "lrc": {
+                "lyric": "[00:01.00]夜曲"
+              }
+            },
+            {
+              "id": "MUSIC_999",
+              "song": " 晴天 ",
+              "singer": "周杰伦",
+              "album": "",
+              "time": "4:35",
+              "url": "https://cdn.example.com/2.mp3"
+            }
+          ]
+        }
+      },
+      "context": {},
+      "result": [
+        {
+          "id": "12345",
+          "title": "夜曲",
+          "artist": "周杰伦",
+          "album": "十一月的萧邦",
+          "lyrics": "[00:01.00]夜曲",
+          "duration": 226,
+          "cover": "https://img.example.com/a.jpg",
+          "url": "https://cdn.example.com/1.mp3",
+          "link": "https://kuwo.cn/song/12345"
+        },
+        {
+          "id": "999",
+          "title": " 晴天 ",
+          "artist": "周杰伦",
+          "duration": 275,
+          "url": "https://cdn.example.com/2.mp3",
+          "link": "https://kuwo.cn/play_detail/999"
+        }
+      ]
+    },
+    {
+      "id": "kuwo.search.lyricsFallback",
+      "operation": "search",
+      "response": {
+        "success": {
+          "path": "code",
+          "equals": 1
+        },
+        "message": "message",
+        "fields": {
+          "id": {
+            "path": [
+              "id",
+              "rid"
+            ],
+            "replace": {
+              "from": "MUSIC_",
+              "to": ""
+            }
+          },
+          "title": "song",
+          "artist": "singer",
+          "album": "album",
+          "lyrics": [
+            "lrc.lyric",
+            "lyric",
+            "lyrics",
+            "lrc"
+          ],
+          "duration": {
+            "path": "time",
+            "unit": "s"
+          },
+          "cover": "picture",
+          "url": "url",
+          "link": {
+            "path": "songurl",
+            "template": "https://kuwo.cn/play_detail/${song.id}"
+          }
+        },
+        "path": "data.items"
+      },
+      "data": {
+        "code": 1,
+        "data": {
+          "items": [
+            {
+              "rid": "MUSIC_5",
+              "song": "青花瓷",
+              "singer": "周杰伦",
+              "album": "我很忙",
+              "time": "03:59",
+              "url": "https://cdn.example.com/3.mp3",
+              "lrc": {
+                "lyric": ""
+              },
+              "lyric": "[00:01]青花瓷"
+            }
+          ]
+        }
+      },
+      "context": {},
+      "result": [
+        {
+          "id": "5",
+          "title": "青花瓷",
+          "artist": "周杰伦",
+          "album": "我很忙",
+          "lyrics": "[00:01]青花瓷",
+          "duration": 239,
+          "url": "https://cdn.example.com/3.mp3",
+          "link": "https://kuwo.cn/play_detail/5"
+        }
+      ]
+    },
+    {
+      "id": "kuwo.search.notArray",
+      "operation": "search",
+      "response": {
+        "success": {
+          "path": "code",
+          "equals": 1
+        },
+        "message": "message",
+        "fields": {
+          "id": {
+            "path": [
+              "id",
+              "rid"
+            ],
+            "replace": {
+              "from": "MUSIC_",
+              "to": ""
+            }
+          },
+          "title": "song",
+          "artist": "singer",
+          "album": "album",
+          "lyrics": [
+            "lrc.lyric",
+            "lyric",
+            "lyrics",
+            "lrc"
+          ],
+          "duration": {
+            "path": "time",
+            "unit": "s"
+          },
+          "cover": "picture",
+          "url": "url",
+          "link": {
+            "path": "songurl",
+            "template": "https://kuwo.cn/play_detail/${song.id}"
+          }
+        },
+        "path": "data.items"
+      },
+      "data": {
+        "code": 1,
+        "data": {
+          "items": {
+            "song": "x"
+          }
+        }
+      },
+      "context": {},
+      "error": "搜索结果不是数组，请检查 search.response.path；单首结果请设置 single: true"
+    },
+    {
+      "id": "kuwo.search.empty",
+      "operation": "search",
+      "response": {
+        "success": {
+          "path": "code",
+          "equals": 1
+        },
+        "message": "message",
+        "fields": {
+          "id": {
+            "path": [
+              "id",
+              "rid"
+            ],
+            "replace": {
+              "from": "MUSIC_",
+              "to": ""
+            }
+          },
+          "title": "song",
+          "artist": "singer",
+          "album": "album",
+          "lyrics": [
+            "lrc.lyric",
+            "lyric",
+            "lyrics",
+            "lrc"
+          ],
+          "duration": {
+            "path": "time",
+            "unit": "s"
+          },
+          "cover": "picture",
+          "url": "url",
+          "link": {
+            "path": "songurl",
+            "template": "https://kuwo.cn/play_detail/${song.id}"
+          }
+        },
+        "path": "data.items"
+      },
+      "data": {
+        "code": 1,
+        "data": {
+          "items": []
+        }
+      },
+      "context": {},
+      "result": []
+    },
+    {
+      "id": "kuwo.search.itemMissingTitle",
+      "operation": "search",
+      "response": {
+        "success": {
+          "path": "code",
+          "equals": 1
+        },
+        "message": "message",
+        "fields": {
+          "id": {
+            "path": [
+              "id",
+              "rid"
+            ],
+            "replace": {
+              "from": "MUSIC_",
+              "to": ""
+            }
+          },
+          "title": "song",
+          "artist": "singer",
+          "album": "album",
+          "lyrics": [
+            "lrc.lyric",
+            "lyric",
+            "lyrics",
+            "lrc"
+          ],
+          "duration": {
+            "path": "time",
+            "unit": "s"
+          },
+          "cover": "picture",
+          "url": "url",
+          "link": {
+            "path": "songurl",
+            "template": "https://kuwo.cn/play_detail/${song.id}"
+          }
+        },
+        "path": "data.items"
+      },
+      "data": {
+        "code": 1,
+        "data": {
+          "items": [
+            {
+              "rid": "MUSIC_1",
+              "song": "第一首",
+              "url": "https://cdn.example.com/a.mp3"
+            },
+            {
+              "rid": "MUSIC_2",
+              "singer": "无名",
+              "url": "https://cdn.example.com/b.mp3"
+            }
+          ]
+        }
+      },
+      "context": {},
+      "error": "第 2 首歌曲缺少歌名，请检查 response.fields.title"
+    },
+    {
+      "id": "kuwo.search.successFail",
+      "operation": "search",
+      "response": {
+        "success": {
+          "path": "code",
+          "equals": 1
+        },
+        "message": "message",
+        "fields": {
+          "id": {
+            "path": [
+              "id",
+              "rid"
+            ],
+            "replace": {
+              "from": "MUSIC_",
+              "to": ""
+            }
+          },
+          "title": "song",
+          "artist": "singer",
+          "album": "album",
+          "lyrics": [
+            "lrc.lyric",
+            "lyric",
+            "lyrics",
+            "lrc"
+          ],
+          "duration": {
+            "path": "time",
+            "unit": "s"
+          },
+          "cover": "picture",
+          "url": "url",
+          "link": {
+            "path": "songurl",
+            "template": "https://kuwo.cn/play_detail/${song.id}"
+          }
+        },
+        "path": "data.items"
+      },
+      "data": {
+        "code": 0,
+        "message": "接口调用失败：余额不足",
+        "data": {
+          "items": []
+        }
+      },
+      "context": {},
+      "error": "接口返回失败：接口调用失败：余额不足"
+    },
+    {
+      "id": "kuwo.search.failLongMessage",
+      "operation": "search",
+      "response": {
+        "success": {
+          "path": "code",
+          "equals": 1
+        },
+        "message": "message",
+        "fields": {
+          "id": {
+            "path": [
+              "id",
+              "rid"
+            ],
+            "replace": {
+              "from": "MUSIC_",
+              "to": ""
+            }
+          },
+          "title": "song",
+          "artist": "singer",
+          "album": "album",
+          "lyrics": [
+            "lrc.lyric",
+            "lyric",
+            "lyrics",
+            "lrc"
+          ],
+          "duration": {
+            "path": "time",
+            "unit": "s"
+          },
+          "cover": "picture",
+          "url": "url",
+          "link": {
+            "path": "songurl",
+            "template": "https://kuwo.cn/play_detail/${song.id}"
+          }
+        },
+        "path": "data.items"
+      },
+      "data": {
+        "code": 0,
+        "message": "错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错",
+        "data": {
+          "items": []
+        }
+      },
+      "context": {},
+      "error": "接口返回失败：错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错错"
+    },
+    {
+      "id": "kuwo.search.successEqualsAndIn",
+      "operation": "search",
+      "response": {
+        "path": "data.items",
+        "success": {
+          "path": "code",
+          "equals": 1,
+          "in": [
+            1
+          ]
+        }
+      },
+      "data": {
+        "code": 1,
+        "message": "ok",
+        "data": {
+          "items": [
+            {
+              "rid": "MUSIC_12345",
+              "id": "",
+              "song": "夜曲",
+              "singer": "周杰伦",
+              "album": "十一月的萧邦",
+              "time": 226,
+              "picture": "https://img.example.com/a.jpg",
+              "url": "https://cdn.example.com/1.mp3",
+              "songurl": "https://kuwo.cn/song/12345",
+              "lrc": {
+                "lyric": "[00:01.00]夜曲"
+              }
+            },
+            {
+              "id": "MUSIC_999",
+              "song": " 晴天 ",
+              "singer": "周杰伦",
+              "album": "",
+              "time": "4:35",
+              "url": "https://cdn.example.com/2.mp3"
+            }
+          ]
+        }
+      },
+      "context": {},
+      "error": "response.success 需要 path 和 equals，或 path 和非空 in 数组；equals 与 in 不能同时使用"
+    },
+    {
+      "id": "kuwo.search.successNoComparator",
+      "operation": "search",
+      "response": {
+        "path": "data.items",
+        "success": {
+          "path": "code"
+        }
+      },
+      "data": {
+        "code": 1,
+        "message": "ok",
+        "data": {
+          "items": [
+            {
+              "rid": "MUSIC_12345",
+              "id": "",
+              "song": "夜曲",
+              "singer": "周杰伦",
+              "album": "十一月的萧邦",
+              "time": 226,
+              "picture": "https://img.example.com/a.jpg",
+              "url": "https://cdn.example.com/1.mp3",
+              "songurl": "https://kuwo.cn/song/12345",
+              "lrc": {
+                "lyric": "[00:01.00]夜曲"
+              }
+            },
+            {
+              "id": "MUSIC_999",
+              "song": " 晴天 ",
+              "singer": "周杰伦",
+              "album": "",
+              "time": "4:35",
+              "url": "https://cdn.example.com/2.mp3"
+            }
+          ]
+        }
+      },
+      "context": {},
+      "error": "response.success 需要 path 和 equals，或 path 和非空 in 数组；equals 与 in 不能同时使用"
+    },
+    {
+      "id": "kuwo.search.pathMissing",
+      "operation": "search",
+      "response": {
+        "path": "data.list"
+      },
+      "data": {
+        "code": 1,
+        "data": {
+          "items": []
+        }
+      },
+      "context": {},
+      "error": "未找到返回数据，请检查 response.path"
+    },
+    {
+      "id": "kuwo.select.single",
+      "operation": "select",
+      "response": {
+        "success": {
+          "path": "code",
+          "equals": 1
+        },
+        "message": "message",
+        "fields": {
+          "id": {
+            "path": [
+              "id",
+              "rid"
+            ],
+            "replace": {
+              "from": "MUSIC_",
+              "to": ""
+            }
+          },
+          "title": "song",
+          "artist": "singer",
+          "album": "album",
+          "lyrics": [
+            "lrc.lyric",
+            "lyric",
+            "lyrics",
+            "lrc"
+          ],
+          "duration": {
+            "path": "time",
+            "unit": "s"
+          },
+          "cover": "picture",
+          "url": "url",
+          "link": {
+            "path": "songurl",
+            "template": "https://kuwo.cn/play_detail/${song.id}"
+          }
+        },
+        "path": "data"
+      },
+      "data": {
+        "code": 1,
+        "data": {
+          "rid": "MUSIC_42",
+          "song": "七里香",
+          "singer": "周杰伦",
+          "album": "七里香",
+          "time": "4:59",
+          "picture": "https://img.example.com/q.jpg",
+          "url": "https://cdn.example.com/q.mp3",
+          "songurl": "https://kuwo.cn/song/42"
+        }
+      },
+      "context": {},
+      "result": {
+        "url": "https://cdn.example.com/q.mp3",
+        "id": "42",
+        "title": "七里香",
+        "artist": "周杰伦",
+        "album": "七里香",
+        "duration": 299,
+        "cover": "https://img.example.com/q.jpg",
+        "link": "https://kuwo.cn/song/42"
+      }
+    },
+    {
+      "id": "kuwo.select.missingUrl",
+      "operation": "select",
+      "response": {
+        "success": {
+          "path": "code",
+          "equals": 1
+        },
+        "message": "message",
+        "fields": {
+          "id": {
+            "path": [
+              "id",
+              "rid"
+            ],
+            "replace": {
+              "from": "MUSIC_",
+              "to": ""
+            }
+          },
+          "title": "song",
+          "artist": "singer",
+          "album": "album",
+          "lyrics": [
+            "lrc.lyric",
+            "lyric",
+            "lyrics",
+            "lrc"
+          ],
+          "duration": {
+            "path": "time",
+            "unit": "s"
+          },
+          "cover": "picture",
+          "url": "url",
+          "link": {
+            "path": "songurl",
+            "template": "https://kuwo.cn/play_detail/${song.id}"
+          }
+        },
+        "path": "data"
+      },
+      "data": {
+        "code": 1,
+        "data": {
+          "rid": "MUSIC_1",
+          "song": "无地址",
+          "singer": "x",
+          "time": 1
+        }
+      },
+      "context": {},
+      "error": "接口没有返回播放地址，请检查 response.fields.url"
+    },
+    {
+      "id": "kuwo.select.badUrl",
+      "operation": "select",
+      "response": {
+        "success": {
+          "path": "code",
+          "equals": 1
+        },
+        "message": "message",
+        "fields": {
+          "id": {
+            "path": [
+              "id",
+              "rid"
+            ],
+            "replace": {
+              "from": "MUSIC_",
+              "to": ""
+            }
+          },
+          "title": "song",
+          "artist": "singer",
+          "album": "album",
+          "lyrics": [
+            "lrc.lyric",
+            "lyric",
+            "lyrics",
+            "lrc"
+          ],
+          "duration": {
+            "path": "time",
+            "unit": "s"
+          },
+          "cover": "picture",
+          "url": "url",
+          "link": {
+            "path": "songurl",
+            "template": "https://kuwo.cn/play_detail/${song.id}"
+          }
+        },
+        "path": "data"
+      },
+      "data": {
+        "code": 1,
+        "data": {
+          "id": "MUSIC_1",
+          "song": "坏地址",
+          "url": "ftp://cdn.example.com/1.mp3"
+        }
+      },
+      "context": {},
+      "error": "播放地址仅支持 HTTP/HTTPS"
+    },
+    {
+      "id": "kuwo.select.objectId",
+      "operation": "select",
+      "response": {
+        "path": "data",
+        "fields": {
+          "id": {
+            "path": "meta"
+          },
+          "title": "song",
+          "url": "url"
+        }
+      },
+      "data": {
+        "code": 1,
+        "data": {
+          "song": "x",
+          "url": "https://cdn.example.com/x.mp3",
+          "meta": {
+            "a": 1
+          }
+        }
+      },
+      "context": {},
+      "error": "fields.id 必须指向文字或数字，而不是对象"
+    },
+    {
+      "id": "kuwo.select.artistObjects",
+      "operation": "select",
+      "response": {
+        "path": "data",
+        "fields": {
+          "title": "song",
+          "artist": {
+            "path": "singers"
+          },
+          "url": "url"
+        }
+      },
+      "data": {
+        "code": 1,
+        "data": {
+          "song": "x",
+          "url": "https://cdn.example.com/x.mp3",
+          "singers": [
+            {
+              "name": "a"
+            }
+          ]
+        }
+      },
+      "context": {},
+      "error": "fields.artist 是对象数组，请配置 itemPath"
+    },
+    {
+      "id": "kuwo.select.artistItemPath",
+      "operation": "select",
+      "response": {
+        "path": "data",
+        "fields": {
+          "title": "song",
+          "artist": {
+            "path": "singers",
+            "itemPath": "name",
+            "join": "、"
+          },
+          "url": "url"
+        }
+      },
+      "data": {
+        "code": 1,
+        "data": {
+          "song": "x",
+          "url": "https://cdn.example.com/x.mp3",
+          "singers": [
+            {
+              "name": "a"
+            },
+            {
+              "name": "b"
+            }
+          ]
+        }
+      },
+      "context": {},
+      "result": {
+        "url": "https://cdn.example.com/x.mp3",
+        "title": "x",
+        "artist": "a、b"
+      }
+    },
+    {
+      "id": "kuwo.select.artistJoinNoItemPath",
+      "operation": "select",
+      "response": {
+        "path": "data",
+        "fields": {
+          "title": "song",
+          "artist": {
+            "path": "singers",
+            "join": "/"
+          },
+          "url": "url"
+        }
+      },
+      "data": {
+        "code": 1,
+        "data": {
+          "song": "x",
+          "url": "https://cdn.example.com/x.mp3",
+          "singers": [
+            "a",
+            "b"
+          ]
+        }
+      },
+      "context": {},
+      "result": {
+        "url": "https://cdn.example.com/x.mp3",
+        "title": "x",
+        "artist": "a/b"
+      }
+    },
+    {
+      "id": "kuwo.select.replaceAndTrim",
+      "operation": "select",
+      "response": {
+        "path": "data",
+        "fields": {
+          "id": {
+            "path": "rid",
+            "replace": {
+              "from": "MUSIC_",
+              "to": ""
+            }
+          },
+          "title": {
+            "path": "song",
+            "trim": true
+          },
+          "album": {
+            "path": "album",
+            "replace": {
+              "from": "(Live)",
+              "to": ""
+            }
+          },
+          "url": "url"
+        }
+      },
+      "data": {
+        "code": 1,
+        "data": {
+          "rid": "MUSIC_321",
+          "song": "  轨迹  ",
+          "album": "轨迹(Live)",
+          "url": "https://cdn.example.com/t.mp3"
+        }
+      },
+      "context": {},
+      "result": {
+        "url": "https://cdn.example.com/t.mp3",
+        "id": "321",
+        "title": "轨迹",
+        "album": "轨迹"
+      }
+    },
+    {
+      "id": "kuwo.select.badReplace",
+      "operation": "select",
+      "response": {
+        "path": "data",
+        "fields": {
+          "title": "song",
+          "artist": {
+            "path": "singer",
+            "replace": {
+              "from": ""
+            }
+          },
+          "url": "url"
+        }
+      },
+      "data": {
+        "code": 1,
+        "data": {
+          "song": "x",
+          "singer": "y",
+          "url": "https://cdn.example.com/x.mp3"
+        }
+      },
+      "context": {},
+      "error": "fields.artist.replace.from 必须是非空字符串"
+    },
+    {
+      "id": "kuwo.select.templateKeywordAndDefault",
+      "operation": "select",
+      "response": {
+        "path": "data",
+        "fields": {
+          "title": "song",
+          "url": "src",
+          "album": {
+            "path": "albumName",
+            "default": "未知专辑"
+          },
+          "artist": {
+            "template": "${keyword}-翻唱"
+          },
+          "link": {
+            "path": "link",
+            "template": " https://music.example.com/song/${song.id} "
+          }
+        }
+      },
+      "data": {
+        "code": 1,
+        "data": {
+          "song": "x",
+          "src": "https://cdn.example.com/x.mp3",
+          "id": "MUSIC_77"
+        }
+      },
+      "context": {
+        "keyword": "稻香"
+      },
+      "result": {
+        "url": "https://cdn.example.com/x.mp3",
+        "title": "x",
+        "album": "未知专辑",
+        "artist": "稻香-翻唱"
+      }
+    },
+    {
+      "id": "kuwo.select.templateLinkMissingId",
+      "operation": "select",
+      "response": {
+        "path": "data",
+        "fields": {
+          "title": "song",
+          "url": "src",
+          "link": {
+            "path": "songurl",
+            "template": "https://kuwo.cn/play_detail/${song.id}"
+          }
+        }
+      },
+      "data": {
+        "code": 1,
+        "data": {
+          "song": "x",
+          "src": "https://cdn.example.com/x.mp3"
+        }
+      },
+      "context": {},
+      "result": {
+        "url": "https://cdn.example.com/x.mp3",
+        "title": "x"
+      }
+    },
+    {
+      "id": "kuwo.select.baseUrlRelative",
+      "operation": "select",
+      "response": {
+        "path": "data",
+        "fields": {
+          "title": "song",
+          "artist": {
+            "path": "singers",
+            "itemPath": "name",
+            "join": "&"
+          },
+          "url": {
+            "path": "src",
+            "baseUrl": "${root.data.base}"
+          },
+          "cover": {
+            "path": "pic",
+            "baseUrl": "https://cdn.example.com/img/"
+          },
+          "duration": {
+            "path": "dur",
+            "unit": "ms"
+          },
+          "album": {
+            "path": "albumName",
+            "default": "未知专辑"
+          },
+          "link": {
+            "path": "link",
+            "template": " https://music.example.com/song/${song.id} "
+          }
+        }
+      },
+      "data": {
+        "data": {
+          "song": "相对地址",
+          "singers": [
+            {
+              "name": "A"
+            },
+            {
+              "name": "B"
+            }
+          ],
+          "src": "a.mp3",
+          "pic": "p.jpg",
+          "dur": 125000,
+          "link": "https://music.example.com/song/1",
+          "base": "https://cdn.example.com/music/"
+        }
+      },
+      "context": {},
+      "result": {
+        "url": "https://cdn.example.com/music/a.mp3",
+        "title": "相对地址",
+        "artist": "A&B",
+        "cover": "https://cdn.example.com/img/p.jpg",
+        "duration": 125,
+        "link": "https://music.example.com/song/1",
+        "album": "未知专辑"
+      }
+    },
+    {
+      "id": "kuwo.select.baseUrlNormalize",
+      "operation": "select",
+      "response": {
+        "path": "data",
+        "fields": {
+          "title": "song",
+          "url": {
+            "path": "src",
+            "baseUrl": "https://b.test/x/"
+          }
+        }
+      },
+      "data": {
+        "data": {
+          "song": "x",
+          "src": "HTTPS://CDN.Example.COM:443/a b.mp3"
+        }
+      },
+      "context": {},
+      "result": {
+        "url": "https://cdn.example.com/a%20b.mp3",
+        "title": "x"
+      }
+    },
+    {
+      "id": "kuwo.select.baseUrlInvalid",
+      "operation": "select",
+      "response": {
+        "path": "data",
+        "fields": {
+          "title": "song",
+          "url": {
+            "path": "src",
+            "baseUrl": "ftp://cdn.example.com/"
+          }
+        }
+      },
+      "data": {
+        "data": {
+          "song": "x",
+          "src": "a.mp3"
+        }
+      },
+      "context": {},
+      "error": "fields.url.baseUrl 或字段值不是有效的 HTTP/HTTPS 地址"
+    },
+    {
+      "id": "kuwo.select.baseUrlAbsolute",
+      "operation": "select",
+      "response": {
+        "path": "data",
+        "fields": {
+          "title": "song",
+          "url": {
+            "path": "src",
+            "baseUrl": "https://cdn.example.com/music/"
+          }
+        }
+      },
+      "data": {
+        "data": {
+          "song": "x",
+          "src": "http://other.example.com/a.mp3"
+        }
+      },
+      "context": {},
+      "result": {
+        "url": "http://other.example.com/a.mp3",
+        "title": "x"
+      }
+    },
+    {
+      "id": "kuwo.select.previousKeepsFields",
+      "operation": "select",
+      "response": {
+        "success": {
+          "path": "code",
+          "equals": 1
+        },
+        "message": "message",
+        "fields": {
+          "id": {
+            "path": [
+              "id",
+              "rid"
+            ],
+            "replace": {
+              "from": "MUSIC_",
+              "to": ""
+            }
+          },
+          "title": "song",
+          "artist": "singer",
+          "album": "album",
+          "lyrics": [
+            "lrc.lyric",
+            "lyric",
+            "lyrics",
+            "lrc"
+          ],
+          "duration": {
+            "path": "time",
+            "unit": "s"
+          },
+          "cover": "picture",
+          "url": "url",
+          "link": {
+            "path": "songurl",
+            "template": "https://kuwo.cn/play_detail/${song.id}"
+          }
+        },
+        "path": "data"
+      },
+      "data": {
+        "code": 1,
+        "data": {
+          "rid": "MUSIC_1",
+          "song": "新歌",
+          "url": "https://cdn.example.com/new.mp3"
+        }
+      },
+      "context": {},
+      "previous": {
+        "album": "旧专辑",
+        "url": "https://cdn.example.com/old.mp3",
+        "title": "旧歌"
+      },
+      "result": {
+        "album": "旧专辑",
+        "url": "https://cdn.example.com/new.mp3",
+        "title": "新歌",
+        "id": "1",
+        "link": "https://kuwo.cn/play_detail/1"
+      }
+    },
+    {
+      "id": "kuwo.select.durationNoUnit",
+      "operation": "select",
+      "response": {
+        "path": "data",
+        "fields": {
+          "title": "song",
+          "url": "src",
+          "duration": {
+            "path": "time"
+          }
+        }
+      },
+      "data": {
+        "data": {
+          "song": "x",
+          "src": "https://cdn.example.com/x.mp3",
+          "time": "4:06"
+        }
+      },
+      "context": {},
+      "result": {
+        "url": "https://cdn.example.com/x.mp3",
+        "title": "x",
+        "duration": 246
+      }
+    },
+    {
+      "id": "migu.search.artistObjects",
+      "operation": "search",
+      "response": {
+        "success": {
+          "path": "code",
+          "equals": 1
+        },
+        "message": "message",
+        "fields": {
+          "id": "copyrightId",
+          "contentId": "contentId",
+          "title": "song",
+          "artist": {
+            "path": [
+              "singers",
+              "singer"
+            ],
+            "join": "/"
+          },
+          "album": [
+            "album.name",
+            "album"
+          ],
+          "lyrics": [
+            "lrc.lyric",
+            "lyric",
+            "lyrics",
+            "lrc"
+          ],
+          "lyricUrl": "lrcUrl",
+          "duration": {
+            "path": "time",
+            "unit": "s"
+          },
+          "cover": "picture",
+          "url": "url"
+        },
+        "path": [
+          "data.items",
+          "data"
+        ]
+      },
+      "data": {
+        "code": 1,
+        "data": {
+          "items": [
+            {
+              "copyrightId": 600123,
+              "contentId": "c-1",
+              "song": "稻香",
+              "singers": [
+                {
+                  "name": "周杰伦"
+                },
+                {
+                  "name": "方文山"
+                }
+              ],
+              "album": {
+                "name": "魔杰座"
+              },
+              "time": 223,
+              "picture": "http://pic.example.com/m.jpg",
+              "url": "https://cdn.example.com/m1.mp3",
+              "lrcUrl": "https://api.example.com/lrc/1",
+              "lrc": {
+                "lyric": "[00:01]稻香"
+              }
+            }
+          ]
+        }
+      },
+      "context": {},
+      "error": "fields.artist 是对象数组，请配置 itemPath"
+    },
+    {
+      "id": "migu.search.strings",
+      "operation": "search",
+      "response": {
+        "success": {
+          "path": "code",
+          "equals": 1
+        },
+        "message": "message",
+        "fields": {
+          "id": "copyrightId",
+          "contentId": "contentId",
+          "title": "song",
+          "artist": {
+            "path": [
+              "singers",
+              "singer"
+            ],
+            "join": "/"
+          },
+          "album": [
+            "album.name",
+            "album"
+          ],
+          "lyrics": [
+            "lrc.lyric",
+            "lyric",
+            "lyrics",
+            "lrc"
+          ],
+          "lyricUrl": "lrcUrl",
+          "duration": {
+            "path": "time",
+            "unit": "s"
+          },
+          "cover": "picture",
+          "url": "url"
+        },
+        "path": [
+          "data.items",
+          "data"
+        ]
+      },
+      "data": {
+        "code": 1,
+        "data": {
+          "items": [
+            {
+              "copyrightId": 600123,
+              "contentId": "c-1",
+              "song": "稻香",
+              "singers": [
+                "周杰伦",
+                "方文山"
+              ],
+              "album": {
+                "name": "魔杰座"
+              },
+              "time": 223,
+              "picture": "http://pic.example.com/m.jpg",
+              "url": "https://cdn.example.com/m1.mp3",
+              "lrcUrl": "https://api.example.com/lrc/1",
+              "lrc": {
+                "lyric": "[00:01]稻香"
+              }
+            }
+          ]
+        }
+      },
+      "context": {},
+      "result": [
+        {
+          "id": 600123,
+          "contentId": "c-1",
+          "title": "稻香",
+          "artist": "周杰伦/方文山",
+          "album": "魔杰座",
+          "lyrics": "[00:01]稻香",
+          "lyricUrl": "https://api.example.com/lrc/1",
+          "duration": 223,
+          "cover": "http://pic.example.com/m.jpg",
+          "url": "https://cdn.example.com/m1.mp3"
+        }
+      ]
+    },
+    {
+      "id": "migu.search.dataFallback",
+      "operation": "search",
+      "response": {
+        "success": {
+          "path": "code",
+          "equals": 1
+        },
+        "message": "message",
+        "fields": {
+          "id": "copyrightId",
+          "contentId": "contentId",
+          "title": "song",
+          "artist": {
+            "path": [
+              "singers",
+              "singer"
+            ],
+            "join": "/"
+          },
+          "album": [
+            "album.name",
+            "album"
+          ],
+          "lyrics": [
+            "lrc.lyric",
+            "lyric",
+            "lyrics",
+            "lrc"
+          ],
+          "lyricUrl": "lrcUrl",
+          "duration": {
+            "path": "time",
+            "unit": "s"
+          },
+          "cover": "picture",
+          "url": "url"
+        },
+        "path": [
+          "data.items",
+          "data"
+        ]
+      },
+      "data": {
+        "code": 1,
+        "data": [
+          {
+            "copyrightId": "600456",
+            "song": "七里香",
+            "singers": "周杰伦",
+            "album": "七里香",
+            "time": "03:59",
+            "url": "https://cdn.example.com/m2.mp3"
+          }
+        ]
+      },
+      "context": {},
+      "result": [
+        {
+          "id": "600456",
+          "title": "七里香",
+          "artist": "周杰伦",
+          "album": "七里香",
+          "duration": 239,
+          "url": "https://cdn.example.com/m2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "migu.search.singleViaResponseSingle",
+      "operation": "search",
+      "response": {
+        "success": {
+          "path": "code",
+          "equals": 1
+        },
+        "message": "message",
+        "fields": {
+          "id": "copyrightId",
+          "contentId": "contentId",
+          "title": "song",
+          "artist": {
+            "path": [
+              "singers",
+              "singer"
+            ],
+            "join": "/"
+          },
+          "album": [
+            "album.name",
+            "album"
+          ],
+          "lyrics": [
+            "lrc.lyric",
+            "lyric",
+            "lyrics",
+            "lrc"
+          ],
+          "lyricUrl": "lrcUrl",
+          "duration": {
+            "path": "time",
+            "unit": "s"
+          },
+          "cover": "picture",
+          "url": "url"
+        },
+        "path": [
+          "data.items",
+          "data"
+        ],
+        "single": true
+      },
+      "data": {
+        "code": 1,
+        "data": {
+          "copyrightId": 1,
+          "song": "单曲",
+          "singers": [
+            "A"
+          ],
+          "url": "https://cdn.example.com/one.mp3",
+          "time": 60
+        }
+      },
+      "context": {},
+      "result": [
+        {
+          "id": 1,
+          "title": "单曲",
+          "artist": "A",
+          "duration": 60,
+          "url": "https://cdn.example.com/one.mp3"
+        }
+      ]
+    },
+    {
+      "id": "migu.search.singleString",
+      "operation": "search",
+      "response": {
+        "success": {
+          "path": "code",
+          "equals": 1
+        },
+        "message": "message",
+        "fields": {
+          "id": "copyrightId",
+          "contentId": "contentId",
+          "title": "song",
+          "artist": {
+            "path": [
+              "singers",
+              "singer"
+            ],
+            "join": "/"
+          },
+          "album": [
+            "album.name",
+            "album"
+          ],
+          "lyrics": [
+            "lrc.lyric",
+            "lyric",
+            "lyrics",
+            "lrc"
+          ],
+          "lyricUrl": "lrcUrl",
+          "duration": {
+            "path": "time",
+            "unit": "s"
+          },
+          "cover": "picture",
+          "url": "url"
+        },
+        "path": [
+          "data.items",
+          "data"
+        ],
+        "single": "true"
+      },
+      "data": {
+        "code": 1,
+        "data": {
+          "copyrightId": 1,
+          "song": "单曲",
+          "url": "https://cdn.example.com/one.mp3"
+        }
+      },
+      "context": {},
+      "error": "搜索结果不是数组，请检查 search.response.path；单首结果请设置 single: true"
+    },
+    {
+      "id": "migu.select.single",
+      "operation": "select",
+      "response": {
+        "success": {
+          "path": "code",
+          "equals": 1
+        },
+        "message": "message",
+        "fields": {
+          "id": "copyrightId",
+          "contentId": "contentId",
+          "title": "song",
+          "artist": {
+            "path": [
+              "singers",
+              "singer"
+            ],
+            "join": "/"
+          },
+          "album": [
+            "album.name",
+            "album"
+          ],
+          "lyrics": [
+            "lrc.lyric",
+            "lyric",
+            "lyrics",
+            "lrc"
+          ],
+          "lyricUrl": "lrcUrl",
+          "duration": {
+            "path": "time",
+            "unit": "s"
+          },
+          "cover": "picture",
+          "url": "url"
+        },
+        "path": "data"
+      },
+      "data": {
+        "code": 1,
+        "data": {
+          "copyrightId": 600456,
+          "contentId": "c-9",
+          "song": "七里香",
+          "singers": [
+            "周杰伦"
+          ],
+          "album": {
+            "name": "七里香"
+          },
+          "time": 239,
+          "picture": "http://pic.example.com/q.jpg",
+          "url": "https://cdn.example.com/q.mp3",
+          "lrcUrl": "https://api.example.com/lrc/600456",
+          "lrc": {
+            "lyric": "[00:01]七里香"
+          }
+        }
+      },
+      "context": {},
+      "result": {
+        "url": "https://cdn.example.com/q.mp3",
+        "id": 600456,
+        "contentId": "c-9",
+        "title": "七里香",
+        "artist": "周杰伦",
+        "album": "七里香",
+        "lyrics": "[00:01]七里香",
+        "lyricUrl": "https://api.example.com/lrc/600456",
+        "duration": 239,
+        "cover": "http://pic.example.com/q.jpg"
+      }
+    },
+    {
+      "id": "migu.select.successFail",
+      "operation": "select",
+      "response": {
+        "success": {
+          "path": "code",
+          "equals": 1
+        },
+        "message": "message",
+        "fields": {
+          "id": "copyrightId",
+          "contentId": "contentId",
+          "title": "song",
+          "artist": {
+            "path": [
+              "singers",
+              "singer"
+            ],
+            "join": "/"
+          },
+          "album": [
+            "album.name",
+            "album"
+          ],
+          "lyrics": [
+            "lrc.lyric",
+            "lyric",
+            "lyrics",
+            "lrc"
+          ],
+          "lyricUrl": "lrcUrl",
+          "duration": {
+            "path": "time",
+            "unit": "s"
+          },
+          "cover": "picture",
+          "url": "url"
+        },
+        "path": "data"
+      },
+      "data": {
+        "code": 100,
+        "message": "歌曲不存在",
+        "data": {}
+      },
+      "context": {},
+      "error": "接口返回失败：歌曲不存在"
+    },
+    {
+      "id": "migu.lyrics.text",
+      "operation": "lyrics",
+      "response": {
+        "success": false,
+        "message": "message",
+        "fields": {
+          "id": "copyrightId",
+          "contentId": "contentId",
+          "title": "song",
+          "artist": {
+            "path": [
+              "singers",
+              "singer"
+            ],
+            "join": "/"
+          },
+          "album": [
+            "album.name",
+            "album"
+          ],
+          "lyrics": "$",
+          "lyricUrl": "lrcUrl",
+          "duration": {
+            "path": "time",
+            "unit": "s"
+          },
+          "cover": "picture",
+          "url": "url"
+        },
+        "format": "text",
+        "path": "$"
+      },
+      "data": "[00:00.00]稻香\n[00:02.00]对这个世界如果你有太多的抱怨\n",
+      "context": {},
+      "result": "[00:00.00]稻香\n[00:02.00]对这个世界如果你有太多的抱怨\n"
+    },
+    {
+      "id": "migu.lyrics.withFields",
+      "operation": "lyrics",
+      "response": {
+        "format": "text",
+        "success": false,
+        "path": "$",
+        "fields": {
+          "lyrics": {
+            "path": "lrc",
+            "trim": true
+          }
+        }
+      },
+      "data": {
+        "lrc": "  [00:01]歌词  "
+      },
+      "context": {},
+      "result": "[00:01]歌词"
+    },
+    {
+      "id": "migu.lyrics.templatePrevious",
+      "operation": "lyrics",
+      "response": {
+        "format": "text",
+        "success": false,
+        "path": "$",
+        "fields": {
+          "lyrics": {
+            "template": "${song.title}::${root}"
+          }
+        }
+      },
+      "data": "[00:01]x",
+      "context": {
+        "song": {
+          "title": "稻香"
+        }
+      },
+      "previous": {},
+      "result": "稻香::[00:01]x"
+    },
+    {
+      "id": "bodian.search.array",
+      "operation": "search",
+      "response": {
+        "path": "data",
+        "success": {
+          "path": "code",
+          "equals": 0
+        },
+        "message": "msg",
+        "fields": {
+          "id": {
+            "path": "id",
+            "replace": {
+              "from": "MUSIC_",
+              "to": ""
+            }
+          },
+          "title": "songname",
+          "artist": "name",
+          "album": "album",
+          "lyrics": [
+            "lrc.lyric",
+            "lyric",
+            "lyrics",
+            "lrc"
+          ],
+          "duration": {
+            "path": [
+              "raw.duration",
+              "interval"
+            ],
+            "unit": "s"
+          },
+          "cover": "cover",
+          "url": "src",
+          "link": {
+            "path": "songurl",
+            "template": "https://kuwo.cn/play_detail/${song.id}"
+          }
+        }
+      },
+      "data": {
+        "code": 0,
+        "msg": "success",
+        "data": [
+          {
+            "id": "MUSIC_777",
+            "songname": "起风了",
+            "name": "买辣椒也用券",
+            "album": "起风了",
+            "interval": 326,
+            "cover": "https://img.example.com/b.jpg",
+            "src": "https://cdn.example.com/b1.mp3",
+            "raw": {
+              "duration": 326
+            },
+            "songurl": "https://kuwo.cn/play_detail/777"
+          },
+          {
+            "id": "MUSIC_778",
+            "songname": "大鱼",
+            "name": "周深",
+            "album": "大鱼海棠",
+            "interval": "05:18",
+            "src": "//cdn.example.com/b2.mp3",
+            "cover": "http://img.example.com/c.jpg",
+            "raw": {}
+          }
+        ]
+      },
+      "context": {},
+      "result": [
+        {
+          "id": "777",
+          "title": "起风了",
+          "artist": "买辣椒也用券",
+          "album": "起风了",
+          "duration": 326,
+          "cover": "https://img.example.com/b.jpg",
+          "url": "https://cdn.example.com/b1.mp3",
+          "link": "https://kuwo.cn/play_detail/777"
+        },
+        {
+          "id": "778",
+          "title": "大鱼",
+          "artist": "周深",
+          "album": "大鱼海棠",
+          "duration": 318,
+          "cover": "http://img.example.com/c.jpg",
+          "url": "//cdn.example.com/b2.mp3",
+          "link": "https://kuwo.cn/play_detail/778"
+        }
+      ]
+    },
+    {
+      "id": "bodian.search.successIn",
+      "operation": "search",
+      "response": {
+        "path": "data",
+        "success": {
+          "path": "code",
+          "in": [
+            0,
+            2
+          ]
+        },
+        "message": "msg",
+        "fields": {
+          "id": {
+            "path": "id",
+            "replace": {
+              "from": "MUSIC_",
+              "to": ""
+            }
+          },
+          "title": "songname",
+          "artist": "name",
+          "album": "album",
+          "lyrics": [
+            "lrc.lyric",
+            "lyric",
+            "lyrics",
+            "lrc"
+          ],
+          "duration": {
+            "path": [
+              "raw.duration",
+              "interval"
+            ],
+            "unit": "s"
+          },
+          "cover": "cover",
+          "url": "src",
+          "link": {
+            "path": "songurl",
+            "template": "https://kuwo.cn/play_detail/${song.id}"
+          }
+        }
+      },
+      "data": {
+        "code": 2,
+        "msg": "success",
+        "data": [
+          {
+            "id": "MUSIC_777",
+            "songname": "起风了",
+            "name": "买辣椒也用券",
+            "album": "起风了",
+            "interval": 326,
+            "cover": "https://img.example.com/b.jpg",
+            "src": "https://cdn.example.com/b1.mp3",
+            "raw": {
+              "duration": 326
+            },
+            "songurl": "https://kuwo.cn/play_detail/777"
+          },
+          {
+            "id": "MUSIC_778",
+            "songname": "大鱼",
+            "name": "周深",
+            "album": "大鱼海棠",
+            "interval": "05:18",
+            "src": "//cdn.example.com/b2.mp3",
+            "cover": "http://img.example.com/c.jpg",
+            "raw": {}
+          }
+        ]
+      },
+      "context": {},
+      "result": [
+        {
+          "id": "777",
+          "title": "起风了",
+          "artist": "买辣椒也用券",
+          "album": "起风了",
+          "duration": 326,
+          "cover": "https://img.example.com/b.jpg",
+          "url": "https://cdn.example.com/b1.mp3",
+          "link": "https://kuwo.cn/play_detail/777"
+        },
+        {
+          "id": "778",
+          "title": "大鱼",
+          "artist": "周深",
+          "album": "大鱼海棠",
+          "duration": 318,
+          "cover": "http://img.example.com/c.jpg",
+          "url": "//cdn.example.com/b2.mp3",
+          "link": "https://kuwo.cn/play_detail/778"
+        }
+      ]
+    },
+    {
+      "id": "bodian.search.successInBoolMismatch",
+      "operation": "search",
+      "response": {
+        "path": "data",
+        "success": {
+          "path": "code",
+          "in": [
+            0
+          ]
+        },
+        "message": "msg",
+        "fields": {
+          "id": {
+            "path": "id",
+            "replace": {
+              "from": "MUSIC_",
+              "to": ""
+            }
+          },
+          "title": "songname",
+          "artist": "name",
+          "album": "album",
+          "lyrics": [
+            "lrc.lyric",
+            "lyric",
+            "lyrics",
+            "lrc"
+          ],
+          "duration": {
+            "path": [
+              "raw.duration",
+              "interval"
+            ],
+            "unit": "s"
+          },
+          "cover": "cover",
+          "url": "src",
+          "link": {
+            "path": "songurl",
+            "template": "https://kuwo.cn/play_detail/${song.id}"
+          }
+        }
+      },
+      "data": {
+        "code": false,
+        "msg": "success",
+        "data": [
+          {
+            "id": "MUSIC_777",
+            "songname": "起风了",
+            "name": "买辣椒也用券",
+            "album": "起风了",
+            "interval": 326,
+            "cover": "https://img.example.com/b.jpg",
+            "src": "https://cdn.example.com/b1.mp3",
+            "raw": {
+              "duration": 326
+            },
+            "songurl": "https://kuwo.cn/play_detail/777"
+          },
+          {
+            "id": "MUSIC_778",
+            "songname": "大鱼",
+            "name": "周深",
+            "album": "大鱼海棠",
+            "interval": "05:18",
+            "src": "//cdn.example.com/b2.mp3",
+            "cover": "http://img.example.com/c.jpg",
+            "raw": {}
+          }
+        ]
+      },
+      "context": {},
+      "error": "接口返回失败：success"
+    },
+    {
+      "id": "bodian.search.successFail",
+      "operation": "search",
+      "response": {
+        "path": "data",
+        "success": {
+          "path": "code",
+          "equals": 0
+        },
+        "message": "msg",
+        "fields": {
+          "id": {
+            "path": "id",
+            "replace": {
+              "from": "MUSIC_",
+              "to": ""
+            }
+          },
+          "title": "songname",
+          "artist": "name",
+          "album": "album",
+          "lyrics": [
+            "lrc.lyric",
+            "lyric",
+            "lyrics",
+            "lrc"
+          ],
+          "duration": {
+            "path": [
+              "raw.duration",
+              "interval"
+            ],
+            "unit": "s"
+          },
+          "cover": "cover",
+          "url": "src",
+          "link": {
+            "path": "songurl",
+            "template": "https://kuwo.cn/play_detail/${song.id}"
+          }
+        }
+      },
+      "data": {
+        "code": 1,
+        "msg": "搜索失败，请稍后再试",
+        "data": []
+      },
+      "context": {},
+      "error": "接口返回失败：搜索失败，请稍后再试"
+    },
+    {
+      "id": "bodian.search.noSuccessConfig",
+      "operation": "search",
+      "response": {
+        "path": "data",
+        "fields": {
+          "title": "songname",
+          "url": "src"
+        }
+      },
+      "data": {
+        "code": 9,
+        "data": [
+          {
+            "songname": "x",
+            "src": "https://cdn.example.com/x.mp3"
+          }
+        ]
+      },
+      "context": {},
+      "result": [
+        {
+          "title": "x",
+          "url": "https://cdn.example.com/x.mp3"
+        }
+      ]
+    },
+    {
+      "id": "bodian.select.single",
+      "operation": "select",
+      "response": {
+        "path": "data",
+        "success": {
+          "path": "code",
+          "equals": 0
+        },
+        "message": "msg",
+        "fields": {
+          "id": {
+            "path": "id",
+            "replace": {
+              "from": "MUSIC_",
+              "to": ""
+            }
+          },
+          "title": "songname",
+          "artist": "name",
+          "album": "album",
+          "lyrics": [
+            "lrc.lyric",
+            "lyric",
+            "lyrics",
+            "lrc"
+          ],
+          "duration": {
+            "path": [
+              "raw.duration",
+              "interval"
+            ],
+            "unit": "s"
+          },
+          "cover": "cover",
+          "url": "src",
+          "link": {
+            "path": "songurl",
+            "template": "https://kuwo.cn/play_detail/${song.id}"
+          }
+        }
+      },
+      "data": {
+        "code": 0,
+        "msg": "success",
+        "data": {
+          "id": "MUSIC_888",
+          "songname": "晴天",
+          "name": "周杰伦",
+          "album": "叶惠美",
+          "interval": "04:29",
+          "cover": "https://img.example.com/s.jpg",
+          "src": "https://cdn.example.com/s.mp3",
+          "songurl": "https://kuwo.cn/play_detail/888"
+        }
+      },
+      "context": {},
+      "result": {
+        "url": "https://cdn.example.com/s.mp3",
+        "id": "888",
+        "title": "晴天",
+        "artist": "周杰伦",
+        "album": "叶惠美",
+        "duration": 269,
+        "cover": "https://img.example.com/s.jpg",
+        "link": "https://kuwo.cn/play_detail/888"
+      }
+    },
+    {
+      "id": "bodian.select.missingTitle",
+      "operation": "select",
+      "response": {
+        "path": "data",
+        "success": {
+          "path": "code",
+          "equals": 0
+        },
+        "message": "msg",
+        "fields": {
+          "id": {
+            "path": "id",
+            "replace": {
+              "from": "MUSIC_",
+              "to": ""
+            }
+          },
+          "title": "songname",
+          "artist": "name",
+          "album": "album",
+          "lyrics": [
+            "lrc.lyric",
+            "lyric",
+            "lyrics",
+            "lrc"
+          ],
+          "duration": {
+            "path": [
+              "raw.duration",
+              "interval"
+            ],
+            "unit": "s"
+          },
+          "cover": "cover",
+          "url": "src",
+          "link": {
+            "path": "songurl",
+            "template": "https://kuwo.cn/play_detail/${song.id}"
+          }
+        }
+      },
+      "data": {
+        "code": 0,
+        "data": {
+          "id": "MUSIC_1",
+          "songname": "",
+          "name": "x",
+          "src": "https://cdn.example.com/x.mp3"
+        }
+      },
+      "context": {},
+      "error": "缺少歌名，请检查 response.fields.title"
+    },
+    {
+      "id": "bodian.select.durationFallback",
+      "operation": "select",
+      "response": {
+        "path": "data",
+        "success": {
+          "path": "code",
+          "equals": 0
+        },
+        "message": "msg",
+        "fields": {
+          "id": {
+            "path": "id",
+            "replace": {
+              "from": "MUSIC_",
+              "to": ""
+            }
+          },
+          "title": "songname",
+          "artist": "name",
+          "album": "album",
+          "lyrics": [
+            "lrc.lyric",
+            "lyric",
+            "lyrics",
+            "lrc"
+          ],
+          "duration": {
+            "path": [
+              "raw.duration",
+              "interval"
+            ],
+            "unit": "s"
+          },
+          "cover": "cover",
+          "url": "src",
+          "link": {
+            "path": "songurl",
+            "template": "https://kuwo.cn/play_detail/${song.id}"
+          }
+        }
+      },
+      "data": {
+        "code": 0,
+        "data": {
+          "id": "MUSIC_1",
+          "songname": "x",
+          "name": "y",
+          "src": "https://cdn.example.com/x.mp3",
+          "interval": "3:05"
+        }
+      },
+      "context": {},
+      "result": {
+        "url": "https://cdn.example.com/x.mp3",
+        "id": "1",
+        "title": "x",
+        "artist": "y",
+        "duration": 185,
+        "link": "https://kuwo.cn/play_detail/1"
+      }
+    }
+  ],
+  "paths": [
+    {
+      "id": "root",
+      "data": {
+        "a": 1
+      },
+      "path": "$",
+      "result": {
+        "a": 1
+      }
+    },
+    {
+      "id": "emptyPath",
+      "data": {
+        "a": 1
+      },
+      "path": "",
+      "result": {
+        "a": 1
+      }
+    },
+    {
+      "id": "nested",
+      "data": {
+        "a": {
+          "b": {
+            "c": 2
+          }
+        }
+      },
+      "path": "$.a.b.c",
+      "result": 2
+    },
+    {
+      "id": "index",
+      "data": [
+        {
+          "x": 1
+        },
+        {
+          "x": 2
+        }
+      ],
+      "path": "$[1].x",
+      "result": 2
+    },
+    {
+      "id": "bracketInMiddle",
+      "data": {
+        "list": [
+          {
+            "y": "q"
+          }
+        ]
+      },
+      "path": "list[0].y",
+      "result": "q"
+    },
+    {
+      "id": "leadingIndex",
+      "data": [
+        "a"
+      ],
+      "path": "[0]",
+      "result": "a"
+    },
+    {
+      "id": "candidates",
+      "data": {
+        "a": "",
+        "b": 3,
+        "c": 4
+      },
+      "path": [
+        "$.a",
+        "$.b",
+        "$.c"
+      ],
+      "result": 3
+    },
+    {
+      "id": "candidatesMissing",
+      "data": {
+        "a": ""
+      },
+      "path": [
+        "$.a",
+        "$.z"
+      ],
+      "result": null
+    },
+    {
+      "id": "emptyKey",
+      "data": {
+        "a": {
+          "": {
+            "b": 1
+          }
+        }
+      },
+      "path": "a..b",
+      "result": 1
+    },
+    {
+      "id": "missing",
+      "data": {
+        "a": 1
+      },
+      "path": "$.b.c",
+      "result": null
+    },
+    {
+      "id": "badType",
+      "data": {
+        "a": 1
+      },
+      "path": 5,
+      "error": "字段路径必须是字符串或路径数组"
+    },
+    {
+      "id": "nestedArray",
+      "data": {
+        "a": {
+          "b": [
+            1,
+            2
+          ]
+        }
+      },
+      "path": "a.b[2]",
+      "result": null
+    },
+    {
+      "id": "deepArray",
+      "data": {
+        "a": [
+          [
+            {
+              "v": "deep"
+            }
+          ]
+        ]
+      },
+      "path": "$[\"a\"][0][0].v",
+      "result": "deep"
+    },
+    {
+      "id": "numericKey",
+      "data": {
+        "0": "zero"
+      },
+      "path": "0",
+      "result": "zero"
+    },
+    {
+      "id": "stringIndex",
+      "data": "abc",
+      "path": "1",
+      "result": "b"
+    }
+  ],
+  "playable": [
+    {
+      "id": "ok",
+      "song": {
+        "title": "x",
+        "url": "https://cdn.example.com/1.mp3"
+      },
+      "result": {
+        "title": "x",
+        "url": "https://cdn.example.com/1.mp3"
+      }
+    },
+    {
+      "id": "okWithSpace",
+      "song": {
+        "title": "x",
+        "url": " https://cdn.example.com/1.mp3 "
+      },
+      "result": {
+        "title": "x",
+        "url": " https://cdn.example.com/1.mp3 "
+      }
+    },
+    {
+      "id": "noTitle",
+      "song": {
+        "url": "https://cdn.example.com/1.mp3"
+      },
+      "error": "缺少歌名，请检查 response.fields.title"
+    },
+    {
+      "id": "emptyTitle",
+      "song": {
+        "title": "",
+        "url": "https://cdn.example.com/1.mp3"
+      },
+      "error": "缺少歌名，请检查 response.fields.title"
+    },
+    {
+      "id": "noUrl",
+      "song": {
+        "title": "x"
+      },
+      "error": "接口没有返回播放地址，请检查 response.fields.url"
+    },
+    {
+      "id": "badUrl",
+      "song": {
+        "title": "x",
+        "url": "not a url"
+      },
+      "error": "播放地址不是有效的 HTTP/HTTPS 链接"
+    },
+    {
+      "id": "ftpUrl",
+      "song": {
+        "title": "x",
+        "url": "ftp://cdn.example.com/1.mp3"
+      },
+      "error": "播放地址仅支持 HTTP/HTTPS"
+    },
+    {
+      "id": "relativeUrl",
+      "song": {
+        "title": "x",
+        "url": "/a.mp3"
+      },
+      "error": "播放地址不是有效的 HTTP/HTTPS 链接"
+    }
+  ],
+  "templates": [
+    {
+      "id": "exactNumber",
+      "value": "${song.id}",
+      "context": {
+        "song": {
+          "id": 123,
+          "title": "夜曲",
+          "tags": [
+            "a",
+            "b"
+          ],
+          "flag": true,
+          "none": null
+        },
+        "keyword": "周杰伦/live&more"
+      },
+      "encode": false,
+      "optional": false,
+      "result": 123
+    },
+    {
+      "id": "exactString",
+      "value": "${song.title}",
+      "context": {
+        "song": {
+          "id": 123,
+          "title": "夜曲",
+          "tags": [
+            "a",
+            "b"
+          ],
+          "flag": true,
+          "none": null
+        },
+        "keyword": "周杰伦/live&more"
+      },
+      "encode": false,
+      "optional": false,
+      "result": "夜曲"
+    },
+    {
+      "id": "exactSpacedConversion",
+      "value": "${ song.id | number }",
+      "context": {
+        "song": {
+          "id": 123,
+          "title": "夜曲",
+          "tags": [
+            "a",
+            "b"
+          ],
+          "flag": true,
+          "none": null
+        },
+        "keyword": "周杰伦/live&more"
+      },
+      "encode": false,
+      "optional": false,
+      "result": 123
+    },
+    {
+      "id": "mixed",
+      "value": "id-${song.id}-end",
+      "context": {
+        "song": {
+          "id": 123,
+          "title": "夜曲",
+          "tags": [
+            "a",
+            "b"
+          ],
+          "flag": true,
+          "none": null
+        },
+        "keyword": "周杰伦/live&more"
+      },
+      "encode": false,
+      "optional": false,
+      "result": "id-123-end"
+    },
+    {
+      "id": "encode",
+      "value": "q=${keyword}",
+      "context": {
+        "song": {
+          "id": 123,
+          "title": "夜曲",
+          "tags": [
+            "a",
+            "b"
+          ],
+          "flag": true,
+          "none": null
+        },
+        "keyword": "周杰伦/live&more"
+      },
+      "encode": true,
+      "optional": false,
+      "result": "q=%E5%91%A8%E6%9D%B0%E4%BC%A6%2Flive%26more"
+    },
+    {
+      "id": "encodeExact",
+      "value": "${keyword}",
+      "context": {
+        "song": {
+          "id": 123,
+          "title": "夜曲",
+          "tags": [
+            "a",
+            "b"
+          ],
+          "flag": true,
+          "none": null
+        },
+        "keyword": "周杰伦/live&more"
+      },
+      "encode": true,
+      "optional": false,
+      "result": "周杰伦/live&more"
+    },
+    {
+      "id": "optionalMissing",
+      "value": "${nope}",
+      "context": {
+        "song": {
+          "id": 123,
+          "title": "夜曲",
+          "tags": [
+            "a",
+            "b"
+          ],
+          "flag": true,
+          "none": null
+        },
+        "keyword": "周杰伦/live&more"
+      },
+      "encode": false,
+      "optional": true,
+      "result": null
+    },
+    {
+      "id": "optionalMixed",
+      "value": "a${nope}b",
+      "context": {
+        "song": {
+          "id": 123,
+          "title": "夜曲",
+          "tags": [
+            "a",
+            "b"
+          ],
+          "flag": true,
+          "none": null
+        },
+        "keyword": "周杰伦/live&more"
+      },
+      "encode": false,
+      "optional": true,
+      "result": null
+    },
+    {
+      "id": "missing",
+      "value": "${nope}",
+      "context": {
+        "song": {
+          "id": 123,
+          "title": "夜曲",
+          "tags": [
+            "a",
+            "b"
+          ],
+          "flag": true,
+          "none": null
+        },
+        "keyword": "周杰伦/live&more"
+      },
+      "encode": false,
+      "optional": false,
+      "error": "缺少模板变量：nope"
+    },
+    {
+      "id": "convertNumberFromString",
+      "value": "${song.id|number}",
+      "context": {
+        "song": {
+          "id": "42"
+        }
+      },
+      "encode": false,
+      "optional": false,
+      "result": 42
+    },
+    {
+      "id": "convertStringFromNumber",
+      "value": "${song.id|string}",
+      "context": {
+        "song": {
+          "id": 123,
+          "title": "夜曲",
+          "tags": [
+            "a",
+            "b"
+          ],
+          "flag": true,
+          "none": null
+        },
+        "keyword": "周杰伦/live&more"
+      },
+      "encode": false,
+      "optional": false,
+      "result": "123"
+    },
+    {
+      "id": "convertBoolean",
+      "value": "${song.flag|boolean}",
+      "context": {
+        "song": {
+          "id": 123,
+          "title": "夜曲",
+          "tags": [
+            "a",
+            "b"
+          ],
+          "flag": true,
+          "none": null
+        },
+        "keyword": "周杰伦/live&more"
+      },
+      "encode": false,
+      "optional": false,
+      "result": true
+    },
+    {
+      "id": "convertBooleanOne",
+      "value": "${v|boolean}",
+      "context": {
+        "v": "1"
+      },
+      "encode": false,
+      "optional": false,
+      "result": true
+    },
+    {
+      "id": "convertJson",
+      "value": "${song.tags|json}",
+      "context": {
+        "song": {
+          "id": 123,
+          "title": "夜曲",
+          "tags": [
+            "a",
+            "b"
+          ],
+          "flag": true,
+          "none": null
+        },
+        "keyword": "周杰伦/live&more"
+      },
+      "encode": false,
+      "optional": false,
+      "result": "[\"a\",\"b\"]"
+    },
+    {
+      "id": "convertBadNumber",
+      "value": "${v|number}",
+      "context": {
+        "v": "abc"
+      },
+      "encode": false,
+      "optional": false,
+      "error": "模板变量无法转换为 number，请检查原始值的类型"
+    },
+    {
+      "id": "convertEmptyNumber",
+      "value": "${v|number}",
+      "context": {
+        "v": ""
+      },
+      "encode": false,
+      "optional": false,
+      "error": "模板变量无法转换为 number，请检查原始值的类型"
+    },
+    {
+      "id": "convertUnknown",
+      "value": "${song.id|foo}",
+      "context": {
+        "song": {
+          "id": 123,
+          "title": "夜曲",
+          "tags": [
+            "a",
+            "b"
+          ],
+          "flag": true,
+          "none": null
+        },
+        "keyword": "周杰伦/live&more"
+      },
+      "encode": false,
+      "optional": false,
+      "error": "不支持模板转换：foo"
+    },
+    {
+      "id": "convertObjectString",
+      "value": "${song.tags|string}",
+      "context": {
+        "song": {
+          "id": 123,
+          "title": "夜曲",
+          "tags": [
+            "a",
+            "b"
+          ],
+          "flag": true,
+          "none": null
+        },
+        "keyword": "周杰伦/live&more"
+      },
+      "encode": false,
+      "optional": false,
+      "error": "模板变量无法转换为 string，请检查原始值的类型"
+    },
+    {
+      "id": "nullIsMissing",
+      "value": "${song.none}",
+      "context": {
+        "song": {
+          "id": 123,
+          "title": "夜曲",
+          "tags": [
+            "a",
+            "b"
+          ],
+          "flag": true,
+          "none": null
+        },
+        "keyword": "周杰伦/live&more"
+      },
+      "encode": false,
+      "optional": false,
+      "error": "缺少模板变量：song.none"
+    },
+    {
+      "id": "nested",
+      "value": {
+        "a": [
+          "${song.id}",
+          "x-${song.title}"
+        ],
+        "b": {
+          "c": "${keyword}"
+        }
+      },
+      "context": {
+        "song": {
+          "id": 123,
+          "title": "夜曲",
+          "tags": [
+            "a",
+            "b"
+          ],
+          "flag": true,
+          "none": null
+        },
+        "keyword": "周杰伦/live&more"
+      },
+      "encode": false,
+      "optional": false,
+      "result": {
+        "a": [
+          123,
+          "x-夜曲"
+        ],
+        "b": {
+          "c": "周杰伦/live&more"
+        }
+      }
+    },
+    {
+      "id": "nonString",
+      "value": 42,
+      "context": {
+        "song": {
+          "id": 123,
+          "title": "夜曲",
+          "tags": [
+            "a",
+            "b"
+          ],
+          "flag": true,
+          "none": null
+        },
+        "keyword": "周杰伦/live&more"
+      },
+      "encode": false,
+      "optional": false,
+      "result": 42
+    },
+    {
+      "id": "mixedOptionalDefault",
+      "value": "a${nope}b${song.id}",
+      "context": {
+        "song": {
+          "id": 123,
+          "title": "夜曲",
+          "tags": [
+            "a",
+            "b"
+          ],
+          "flag": true,
+          "none": null
+        },
+        "keyword": "周杰伦/live&more"
+      },
+      "encode": false,
+      "optional": true,
+      "result": null
+    }
+  ],
+  "durations": [
+    {
+      "id": "dur0",
+      "value": "226",
+      "unit": null,
+      "result": 226,
+      "format": "3:46"
+    },
+    {
+      "id": "dur1",
+      "value": "226",
+      "unit": "s",
+      "result": 226,
+      "format": "3:46"
+    },
+    {
+      "id": "dur2",
+      "value": "3:46",
+      "unit": "s",
+      "result": 226,
+      "format": "3:46"
+    },
+    {
+      "id": "dur3",
+      "value": "1:02:03",
+      "unit": "s",
+      "result": 3723,
+      "format": "1:02:03"
+    },
+    {
+      "id": "dur4",
+      "value": "1时2分3秒",
+      "unit": "s",
+      "result": 3723,
+      "format": "1:02:03"
+    },
+    {
+      "id": "dur5",
+      "value": "2分3秒",
+      "unit": "s",
+      "result": 123,
+      "format": "2:03"
+    },
+    {
+      "id": "dur6",
+      "value": "1时",
+      "unit": "s",
+      "result": 3600,
+      "format": "1:00:00"
+    },
+    {
+      "id": "dur7",
+      "value": "1时2分3.6秒",
+      "unit": "s",
+      "result": 3723,
+      "format": "1:02:03"
+    },
+    {
+      "id": "dur8",
+      "value": "0",
+      "unit": "s",
+      "result": null,
+      "format": ""
+    },
+    {
+      "id": "dur9",
+      "value": "-5",
+      "unit": "s",
+      "result": null,
+      "format": ""
+    },
+    {
+      "id": "dur10",
+      "value": "",
+      "unit": "s",
+      "result": null,
+      "format": ""
+    },
+    {
+      "id": "dur11",
+      "value": "abc",
+      "unit": "s",
+      "result": null,
+      "format": ""
+    },
+    {
+      "id": "dur12",
+      "value": "12.9",
+      "unit": "s",
+      "result": 12,
+      "format": "0:12"
+    },
+    {
+      "id": "dur13",
+      "value": " 4:35 ",
+      "unit": "s",
+      "result": 275,
+      "format": "4:35"
+    },
+    {
+      "id": "dur14",
+      "value": "1:2:3",
+      "unit": "s",
+      "result": null,
+      "format": ""
+    },
+    {
+      "id": "dur15",
+      "value": "60:00",
+      "unit": "s",
+      "result": 3600,
+      "format": "1:00:00"
+    },
+    {
+      "id": "dur16",
+      "value": "3:60",
+      "unit": "s",
+      "result": null,
+      "format": ""
+    },
+    {
+      "id": "dur17",
+      "value": "10000000000000000",
+      "unit": "s",
+      "result": null,
+      "format": ""
+    },
+    {
+      "id": "dur18",
+      "value": "125000",
+      "unit": "ms",
+      "result": 125,
+      "format": "34:43:20"
+    },
+    {
+      "id": "dur19",
+      "value": "0.5",
+      "unit": "s",
+      "result": null,
+      "format": ""
+    },
+    {
+      "id": "dur20",
+      "value": "3600",
+      "unit": "s",
+      "result": 3600,
+      "format": "1:00:00"
+    },
+    {
+      "id": "dur21",
+      "value": "2",
+      "unit": null,
+      "result": 2,
+      "format": "0:02"
+    },
+    {
+      "id": "durBadUnit",
+      "value": "10",
+      "unit": "min",
+      "error": "时长 unit 只支持 s（秒）或 ms（毫秒）",
+      "format": "0:10"
+    },
+    {
+      "id": "durNumber",
+      "value": 226,
+      "unit": null,
+      "result": 226,
+      "format": "3:46"
+    },
+    {
+      "id": "durNull",
+      "value": null,
+      "unit": null,
+      "result": null,
+      "format": ""
+    },
+    {
+      "id": "durBool",
+      "value": true,
+      "unit": null,
+      "result": null,
+      "format": ""
+    },
+    {
+      "id": "durObject",
+      "value": {
+        "a": 1
+      },
+      "unit": null,
+      "result": null,
+      "format": ""
+    },
+    {
+      "id": "fmt-226",
+      "value": "226",
+      "unit": null,
+      "parse": null,
+      "format": "3:46",
+      "formatOnly": true
+    },
+    {
+      "id": "fmt-3:46",
+      "value": "3:46",
+      "unit": null,
+      "parse": null,
+      "format": "3:46",
+      "formatOnly": true
+    },
+    {
+      "id": "fmt-1:02:03",
+      "value": "1:02:03",
+      "unit": null,
+      "parse": null,
+      "format": "1:02:03",
+      "formatOnly": true
+    },
+    {
+      "id": "fmt-0",
+      "value": "0",
+      "unit": null,
+      "parse": null,
+      "format": "",
+      "formatOnly": true
+    },
+    {
+      "id": "fmt-abc",
+      "value": "abc",
+      "unit": null,
+      "parse": null,
+      "format": "",
+      "formatOnly": true
+    },
+    {
+      "id": "fmt-59:59",
+      "value": "59:59",
+      "unit": null,
+      "parse": null,
+      "format": "59:59",
+      "formatOnly": true
+    },
+    {
+      "id": "fmt-3600",
+      "value": "3600",
+      "unit": null,
+      "parse": null,
+      "format": "1:00:00",
+      "formatOnly": true
+    },
+    {
+      "id": "fmt-3723",
+      "value": "3723",
+      "unit": null,
+      "parse": null,
+      "format": "1:02:03",
+      "formatOnly": true
+    }
+  ]
+}

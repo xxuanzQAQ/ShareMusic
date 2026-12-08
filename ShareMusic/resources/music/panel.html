@@ -1,0 +1,147 @@
+{{extend musicLayout}}
+
+{{block 'pageCss'}}
+  <link rel="stylesheet" href="{{pluResPath}}music/panel.css">
+{{/block}}
+
+{{block 'content'}}
+      <svg class="icon-definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <symbol id="command-search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/></symbol>
+          <symbol id="command-music" viewBox="0 0 24 24"><path d="M9 18V5l11-2v13M9 9l11-2"/><ellipse cx="6" cy="18" rx="3" ry="3"/><ellipse cx="17" cy="16" rx="3" ry="3"/></symbol>
+          <symbol id="command-play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4Z"/></symbol>
+          <symbol id="command-settings" viewBox="0 0 24 24"><path d="M4 7h16M4 17h16"/><rect x="7" y="4" width="4" height="6" rx="1"/><rect x="14" y="14" width="4" height="6" rx="1"/></symbol>
+          <symbol id="command-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 3"/></symbol>
+          <symbol id="command-list" viewBox="0 0 24 24"><path d="M9 6h12M9 12h12M9 18h12M3 6h1M3 12h1M3 18h1"/></symbol>
+          <symbol id="command-source" viewBox="0 0 24 24"><path d="M4 7h16l-4-4M20 17H4l4 4M20 7l-4 4M4 17l4-4"/></symbol>
+          <symbol id="command-test" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/><path d="M20 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h8"/></symbol>
+          <symbol id="command-status" viewBox="0 0 24 24"><path d="M2 12h4l3-8 6 16 3-8h4"/></symbol>
+        </defs>
+      </svg>
+      {{if notice}}<p class="panel-notice">{{notice}}</p>{{/if}}
+      {{each sections section}}
+      <section class="panel-group" aria-label="{{section.title}}">
+        <h2 class="section-tab section-tone-{{section.tone}} panel-group-title"><span class="section-title">{{section.title}}</span>{{if section.audience}}<span class="section-meta">{{section.audience}}</span>{{/if}}</h2>
+        <div class="panel-section section-frame" style="--help-columns: {{section.columns}}">
+        {{if !section.items.length}}<p class="panel-empty">尚未配置接口，请先填写 api.yaml。</p>{{/if}}
+        <div class="panel-grid {{if isHelp}}help-grid{{/if}}">
+        {{each section.items item index}}
+        <div class="panel-item {{if isHelp}}help-entry{{/if}}">
+          {{if isHelp}}<span class="command-icon command-icon-{{item.icon}} {{item.platformIcon ? 'command-platform' : ''}}" aria-hidden="true">{{if item.platformIcon}}<img src="{{pluResPath}}{{item.platformIcon}}" alt="" width="32" height="32">{{else}}<svg width="24" height="24"><use href="#command-{{item.icon}}"></use></svg>{{/if}}</span>{{/if}}
+          <div class="panel-copy">
+            <div class="panel-line">
+              <h3>{{item.label}}</h3>{{if item.value}}<span class="panel-value">{{item.value}}</span>{{/if}}
+            </div>
+            <p>{{if isHelp}}{{each item.hintParts part}}{{if part.command}}<span class="inline-command">{{part.text}}</span>{{else}}{{part.text}}{{/if}}{{/each}}{{else}}{{item.hint}}{{/if}}</p>
+          </div>
+        </div>
+        {{/each}}
+        </div>
+        {{each section.notes note}}
+        <div class="section-note">
+          <span class="note-label">{{note.label}}</span>
+          {{if note.command}}<strong class="note-command">{{note.command}}</strong>{{/if}}
+          <p>{{each note.hintParts part}}{{if part.command}}<span class="inline-command">{{part.text}}</span>{{else}}{{part.text}}{{/if}}{{/each}}</p>
+        </div>
+        {{/each}}
+        </div>
+      </section>
+      {{/each}}
+      {{if isSettings}}
+      <section class="setting-source" aria-label="默认点歌平台">
+          <div class="source-topline">
+          <div class="source-heading"><h2>默认点歌平台</h2><p>省略平台名时使用</p></div>
+          {{if source.options.length === 1}}
+          <div class="source-single">
+            <span class="source-icon" aria-hidden="true">{{if source.options[0].platformIcon}}<img src="{{pluResPath}}{{source.options[0].platformIcon}}" alt="" width="32" height="32">{{else}}{{source.options[0].platformInitial}}{{/if}}</span>
+            <strong>{{source.options[0].platformName}}</strong>
+            {{if source.options[0].selected}}<span class="source-current"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>当前</span>{{/if}}
+          </div>
+          {{/if}}
+          </div>
+          {{if source.options.length > 1}}
+          <div class="source-options" role="radiogroup" aria-label="默认点歌平台" aria-readonly="true">
+            {{each source.options option}}
+            <label class="source-option {{option.selected ? 'source-selected' : ''}}">
+              <input type="radio" name="default-source" value="{{option.platform}}" disabled {{if option.selected}}checked{{/if}} aria-label="{{option.platformName}}">
+              <span class="source-option-face">
+                <span class="source-icon" aria-hidden="true">{{if option.platformIcon}}<img src="{{pluResPath}}{{option.platformIcon}}" alt="" width="32" height="32">{{else}}{{option.platformInitial}}{{/if}}</span>
+                <strong>{{option.platformName}}</strong>
+                {{if option.selected}}<span class="source-current"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>当前</span>{{/if}}
+              </span>
+            </label>
+            {{/each}}
+          </div>
+          {{/if}}
+          {{if !source.options.length}}<p class="panel-empty">尚未配置平台，请先填写 api.yaml。</p>{{/if}}
+          {{if source.options.length > 1}}<div class="source-hint"><span>{{source.hint}}</span>{{if source.command}}<strong class="inline-command">{{source.command}}</strong>{{/if}}</div>{{/if}}
+      </section>
+      <div class="setting-controls" aria-label="点歌开关">
+          {{each controls control}}
+          <article class="setting-card">
+            <div class="setting-control-copy">
+              <div class="setting-label-heading">
+                <span class="command-icon command-icon-{{control.icon}}" aria-hidden="true"><svg width="24" height="24"><use href="#command-{{control.icon}}"></use></svg></span>
+                <h2>{{control.label}}</h2>
+              </div>
+              <p class="setting-description">{{control.hint}}</p>
+            </div>
+            <div class="setting-control-state">
+              <label class="setting-switch {{control.enabled ? 'switch-on' : 'switch-off'}}">
+                <input type="checkbox" role="switch" disabled {{if control.enabled}}checked{{/if}} aria-label="{{control.label}}">
+                <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
+                <span>{{control.enabled ? '已开启' : '已关闭'}}</span>
+              </label>
+              <div class="setting-action"><strong>{{control.command}}</strong></div>
+            </div>
+          </article>
+          {{/each}}
+      </div>
+      <section class="settings-services" aria-label="默认音乐服务">
+        <div class="services-heading"><h2>默认音乐服务</h2><p>各平台当前选用的接口</p></div>
+        {{if !providers.length}}<p class="panel-empty">尚未配置接口，请先填写 api.yaml。</p>{{/if}}
+        <div class="provider-grid">
+          {{each providers provider}}
+          <div class="provider-item">
+            <div class="provider-heading">
+              <span class="platform-emblem" aria-hidden="true">{{if provider.platformIcon}}<img src="{{pluResPath}}{{provider.platformIcon}}" alt="" width="40" height="40">{{else}}{{provider.platformInitial}}{{/if}}</span>
+              <h3>{{provider.platformName}}</h3>
+              <span class="provider-default">{{provider.valid ? '默认' : '检查 ID'}}</span>
+            </div>
+            <div class="provider-info"><strong class="{{provider.valid ? '' : 'state-error'}}">{{provider.name}}</strong><p>{{provider.id}}</p></div>
+          </div>
+          {{/each}}
+        </div>
+      </section>
+      {{/if}}
+      {{if isStatus}}
+      <section class="panel-group" aria-label="接口检测结果">
+        <h2 class="section-tab section-tone-mixed panel-group-title"><span class="section-title">接口检测结果</span><span class="section-meta">{{rows.length}} 个服务</span></h2>
+        <div class="panel-section section-frame status-section">
+        <div class="status-summary">
+          {{each summary item}}<span class="state-{{item.state}}"><i class="state-dot" aria-hidden="true"></i><strong>{{item.count}}</strong>{{item.label}}</span>{{/each}}
+        </div>
+        {{if !rows.length}}<p class="panel-empty">尚未配置接口，请先填写 api.yaml。</p>{{/if}}
+        {{each rows row}}
+        <article class="status-card panel-item" aria-label="{{row.platformName}} {{row.name}} {{row.label}}">
+          <div class="status-heading">
+            <span class="platform-emblem" aria-hidden="true">{{if row.platformIcon}}<img src="{{pluResPath}}{{row.platformIcon}}" alt="" width="48" height="48">{{else}}{{row.platformInitial}}{{/if}}</span>
+            <div class="status-name"><h3>{{row.platformName}}<span>{{row.name}}</span></h3><p class="panel-id">{{row.id}}</p></div>
+            <span class="panel-state state-{{row.state}}"><i class="state-dot" aria-hidden="true"></i>{{row.label}}</span>
+          </div>
+          <div class="status-stages">
+            {{each row.stages stage}}<div class="stage state-{{stage.state}}"><span class="stage-mark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24">{{if stage.state === 'ok'}}<path d="m5 12 4 4L19 6"/>{{else if stage.state === 'error'}}<path d="m6 6 12 12M18 6 6 18"/>{{else if stage.state === 'warning'}}<path d="M12 5v9M12 18v1"/>{{else}}<circle cx="12" cy="12" r="7"/><path d="M12 8v4l3 2"/>{{/if}}</svg></span><strong>{{stage.label}}</strong><span>{{stage.result}}</span></div>{{/each}}
+          </div>
+          {{if row.checkedAt && row.detail && row.detail !== row.label}}<p class="status-detail">{{row.detail}}</p>{{/if}}
+          {{if row.checkedAt}}<div class="status-meta"><span>{{row.checkedAt}} · 北京时间</span><span>{{row.elapsed}} ms</span><span>测试歌曲：{{row.keyword}}</span></div>{{/if}}
+        </article>
+        {{/each}}
+        </div>
+      </section>
+      {{/if}}
+      {{if isSettings}}
+      <div class="settings-caption"><p>{{tip}}</p><p>音乐服务在锅巴面板或 api.yaml 中更换。</p></div>
+      {{else}}
+      <p class="panel-tip">{{tip}}</p>
+      {{/if}}
+{{/block}}

@@ -1,0 +1,121 @@
+default_api:
+  kuwo: oiapi-kuwo
+  migu: oiapi-migu
+  bodian: xingzhige-bodian
+
+apis:
+  kuwo:
+    - id: oiapi-kuwo
+      name: 即点击用
+      request:
+        url: https://oiapi.net/api/Kuwo
+        method: POST
+        json:
+          msg: "${keyword}"
+          br: "1"
+          page: 0
+          type: ""
+          limit: 0
+      response:
+        success: { path: code, equals: 1 }
+        message: message
+        fields:
+          id:
+            path: [id, rid]
+            replace: { from: "MUSIC_", to: "" }
+          title: song
+          artist: singer
+          album: album
+          lyrics: [lrc.lyric, lyric, lyrics, lrc]
+          duration: { path: time, unit: s }
+          cover: picture
+          url: url
+          link:
+            path: songurl
+            template: "https://kuwo.cn/play_detail/${song.id}"
+      search:
+        request:
+          json: { n: 0 }
+        response:
+          path: data.items
+      select:
+        request:
+          json: { n: "${number}" }
+        response:
+          path: data
+
+  migu:
+    - id: oiapi-migu
+      name: 即点击用
+      request:
+        url: https://oiapi.net/api/MiGu_Music
+        method: POST
+        json:
+          msg: "${keyword}"
+          br: "SQ"
+          page: 1
+          limit: 10
+      response:
+        success: { path: code, equals: 1 }
+        message: message
+        fields:
+          id: copyrightId
+          contentId: contentId
+          title: song
+          artist: { path: [singers, singer], join: "/" }
+          album: [album.name, album]
+          lyrics: [lrc.lyric, lyric, lyrics, lrc]
+          lyricUrl: lrcUrl
+          duration: { path: time, unit: s }
+          cover: picture
+          url: url
+      search:
+        response:
+          path: [data.items, data]
+      select:
+        request:
+          json: { n: "${number}" }
+        response:
+          path: data
+      lyrics:
+        request:
+          url: "${song.lyricUrl}"
+          method: GET
+          json: null
+        response:
+          format: text
+          success: false
+          path: "$"
+          fields: { lyrics: "$" }
+
+  bodian:
+    - id: xingzhige-bodian
+      name: 星之阁
+      request:
+        url: https://api.xingzhige.com/API/Kuwo_BD_new/
+        query:
+          name: "${keyword}"
+      response:
+        path: data
+        success: { path: code, equals: 0 }
+        message: msg
+        fields:
+          id:
+            path: id
+            replace: { from: "MUSIC_", to: "" }
+          title: songname
+          artist: name
+          album: album
+          lyrics: [lrc.lyric, lyric, lyrics, lrc]
+          duration: { path: [raw.duration, interval], unit: s }
+          cover: cover
+          url: src
+          link:
+            path: songurl
+            template: "https://kuwo.cn/play_detail/${song.id}"
+      search:
+        request:
+          query: { pagesize: 10 }
+      select:
+        request:
+          query: { n: "${number}" }

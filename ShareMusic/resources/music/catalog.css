@@ -1,0 +1,133 @@
+.container {
+  --catalog-title: #f1e2d0;
+  --catalog-detail: #d4e9f1;
+  --catalog-text: #f5f5f7;
+  --catalog-header: rgb(15 18 23 / 78%);
+  --catalog-tab: rgb(0 0 0 / 72%);
+  --catalog-card: rgb(0 0 0 / 70%);
+  --card-fill: var(--catalog-card);
+  --glass-line: rgb(89 94 101 / 40%);
+  --help-edge: var(--glass-line);
+  --card-edge: rgb(116 124 133 / 38%);
+  --panel-edge: var(--card-edge);
+  --divider: rgb(153 162 171 / 38%);
+}
+.contain {
+  --card-text-ink: var(--catalog-text);
+  --card-title-ink: var(--catalog-title);
+  --card-artist-ink: var(--catalog-detail);
+  --card-state-ok: #c4f5dc;
+  --card-state-warning: #f2d292;
+  --card-state-error: #ffb4ac;
+}
+.panel { --icon-blue: #b3d9f3; --icon-green: #c1ebd4; --icon-amber: #f1d4ad; --icon-violet: #e1d1ef; }
+.music_title_box {
+  padding: 22px 28px;
+  border: 1px solid rgb(117 124 131 / 42%);
+  border-radius: 28px 28px 28px 10px;
+  background: linear-gradient(160deg, rgb(230 237 243 / 4%), transparent 38%), var(--catalog-header);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+.music_title_box, .theme-light .music_title_box {
+  box-shadow: inset 0 1px 2px rgb(226 233 238 / 32%), inset 0 -2px 3px rgb(11 17 26 / 30%), 0 8px 20px rgb(12 18 26 / 23%);
+}
+.music_title_box .id_text { color: var(--catalog-title); -webkit-text-stroke: 0; }
+.music_title_box .day_text { color: var(--catalog-detail); }
+.section-group-title, .panel-group-title {
+  --tab-ink: var(--catalog-title);
+  --detail-ink: var(--catalog-detail);
+  --text-ink: var(--catalog-text);
+  padding: 8px 18px;
+  border: 1px solid rgb(123 131 140 / 48%);
+  border-radius: 12px 23px 12px 6px;
+  background: linear-gradient(170deg, rgb(236 241 246 / 4%), transparent 42%), var(--catalog-tab);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: inset 0 1px 1px rgb(214 223 232 / 24%), inset 0 -1px 1px rgb(0 0 0 / 18%), 0 3px 7px rgb(17 21 29 / 22%);
+}
+.section-group-title::before, .panel-group-title::before {
+  content: "";
+  flex-shrink: 0;
+  width: 3px;
+  height: 17px;
+  border-radius: 2px;
+  background: var(--catalog-detail);
+  opacity: .8;
+}
+.help-panel .section-tab { --tab-ink: var(--catalog-title); }
+.section-frame { background: rgb(0 0 0 / 20%); border-color: var(--glass-line); border-radius: 12px; box-shadow: 1px 2px 3px rgb(8 8 8 / 32%); }
+.help-panel .section-note, .panel-tip, .panel-notice, .services-heading, .status-summary, .empty-list {
+  --text-ink: var(--catalog-text);
+  --muted: var(--catalog-text);
+  color: var(--catalog-text);
+  background: var(--catalog-card);
+  border-radius: 12px;
+  padding: 12px 16px;
+  box-shadow: none;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+.status-summary { --state-ok: var(--card-state-ok); --state-warning: var(--card-state-warning); --state-error: var(--card-state-error); border-bottom: 0; }
+.panel-tip, .panel-notice { border: 1px solid var(--glass-line); }
+.services-heading { margin: 0 0 16px; }
+.search-heading { border-radius: 14px; box-shadow: 1px 2px 3px rgb(8 8 8 / 24%); }
+.search-heading, .featured-song, .tip_box {
+  background: color-mix(in srgb, var(--catalog-card) 60%, transparent);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+.featured-song, .item, .panel-item, .setting-source, .setting-card, .provider-item, .settings-caption {
+  box-shadow: inset 0 1px rgb(201 209 217 / 9%), 0 3px 8px rgb(11 17 24 / 12%);
+}
+.item, .panel-item { backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+.index { border-radius: 8px; box-shadow: 0 2px 3px rgb(8 14 21 / 16%); background-image: none; }
+.source-options { border: 0; padding: 0; box-shadow: none; gap: 12px; }
+.source-option-face { background: rgb(0 0 0 / 8%); border-color: var(--divider); }
+.source-selected .source-option-face { border-color: rgb(178 183 188 / 64%); background: rgb(0 0 0 / 22%); box-shadow: inset 0 1px rgb(223 229 236 / 16%); }
+.source-current { color: var(--text-ink); }
+.panel-state { background: none; border-radius: 16px 16px 6px 16px; }
+.status-stages { gap: 12px; padding-top: 18px; }
+.status-card + .status-card { margin-top: 26px; }
+.status-card { border-radius: 20px 20px 12px 12px; }
+.status-heading { padding-bottom: 4px; }
+.featured-song { border-radius: 24px 24px 16px 16px; }
+.list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.item, .list-dense .item { grid-template-columns: 60px minmax(0, 1fr) 40px; gap: 8px; min-height: 112px; padding: 12px; border-radius: 18px 18px 10px 10px; align-content: center; }
+.track-art, .list-dense .track-art { width: 60px; height: 66px; }
+.track-record, .list-dense .track-record { width: 56px; height: 56px; top: 4px; }
+.track-art .cover-wrap { width: 54px; height: 54px; transform: rotate(-3deg); border-radius: 8px; }
+.track-meta { grid-column: auto; flex-direction: column; align-items: flex-end; justify-content: center; border: 0; padding: 0; }
+.item .text { font-size: 17px; }
+.item .dec { font-size: 13px; }
+.item .duration { font-size: 14px; }
+.item .listen-command { font-size: 13px; }
+.help-panel .panel-item { border-radius: 14px 14px 8px 8px; border-color: rgb(84 91 100 / 23%); padding: 14px 12px; min-height: 84px; }
+.help-panel .command-icon:not(.command-platform) { border: 0; border-radius: 50%; box-shadow: none; background: transparent; }
+.provider-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap: 14px; }
+.provider-item { border-radius: 16px; padding: 16px; }
+.provider-info { padding-left: 0; }
+.setting-source, .setting-card { border-radius: 20px 20px 12px 12px; }
+.settings-caption { border-radius: 12px; }
+.empty-list {
+  padding: 36px;
+  border: 1px solid rgb(123 131 140 / 48%);
+  border-radius: 20px 20px 12px 12px;
+  box-shadow: inset 0 1px rgb(213 221 230 / 16%), 0 5px 14px rgb(15 19 24 / 20%);
+}
+.empty-list h2 { color: var(--catalog-title); font-size: 25px; }
+.empty-list p { color: var(--catalog-text); font-size: 16px; line-height: 1.7; }
+.music-footer {
+  --footer-ink: #f5f5f5;
+  --footer-divider: #c0c0c0;
+  font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+  font-weight: 400;
+  -webkit-text-stroke: 0;
+  paint-order: normal;
+  text-shadow: none;
+}
+.theme-light .music-footer { --footer-ink: #101010; --footer-divider: #484848; }
+.footer-label { font-size: 11px; letter-spacing: .8px; }
+.footer-name { font-size: 17px; font-weight: 600; }
+.footer-version { font-size: 12px; font-weight: 400; }
+.footer-host::before { width: 1px; height: 26px; border-radius: 0; box-shadow: none; }

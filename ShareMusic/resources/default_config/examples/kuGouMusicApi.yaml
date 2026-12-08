@@ -1,0 +1,44 @@
+default_api:
+  kugou: makcre-kugou
+
+apis:
+  kugou:
+    - id: makcre-kugou
+      name: KuGouMusicApi（自建）
+      request:
+        method: GET
+      response:
+        fields:
+          id: [FileHash, hash]
+          title: [SongName, OriSongName, songname, FileName, filename]
+          artist: [SingerName, singername]
+          album: [AlbumName, album_name, album]
+          lyrics: [decodeContent, lrc.lyric, lyric, lyrics]
+          duration: { path: [Duration, duration], unit: s }
+          albumId: { path: [AlbumID, album_id], default: 0 }
+          albumAudioId: { path: [AlbumAudioID, album_audio_id], default: 0 }
+          cover:
+            path: [trans_param.union_cover, Image, imgurl]
+            replace: { from: "{size}", to: "400" }
+      search:
+        request:
+          url: http://127.0.0.1:3000/search
+          query:
+            keywords: "${keyword}"
+            type: song
+            pagesize: 10
+            page: 1
+        response:
+          path: [data.lists, data.info]
+          success: { path: status, equals: 1 }
+      select:
+        request:
+          url: http://127.0.0.1:3000/song/url
+          query:
+            hash: "${song.id}"
+            album_id: "${song.albumId}"
+            album_audio_id: "${song.albumAudioId}"
+            quality: 128
+        response:
+          fields:
+            url: ["url[0]", "data.url[0]"]
